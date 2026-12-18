@@ -5,7 +5,7 @@ Gallery: https://surplus96.github.io/ai-gen/
 
 # Workflows
 
-## Image (`workflow/`)
+## Image (`workflow/image/`)
 - `CTY_FLUX_KONTEXT_V2.json`, `CTY_FLUX_KONTEXT_W_BACKPLATE.json` — FLUX Kontext edit
 - `CTY_FLUX_HDRI.json`, `CTY_FLUX_Expansion.json`, `CTY_FLUX_Remover.json`
 - `CTY_Upscale.json`
