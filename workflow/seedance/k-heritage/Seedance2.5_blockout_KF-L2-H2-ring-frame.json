@@ -1,0 +1,517 @@
+{
+ "id": "691b0f14-64df-4a9f-b3f5-411c37b942d7",
+ "revision": 0,
+ "last_node_id": 99,
+ "last_link_id": 41,
+ "nodes": [
+  {
+   "id": 99,
+   "type": "MarkdownNote",
+   "pos": [
+    0,
+    20
+   ],
+   "size": [
+    560,
+    660
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {},
+   "inputs": [],
+   "outputs": [],
+   "title": "How to use this template",
+   "widgets_values": [
+    "# K-Fashion KF-L2-H2 링에 앉은 인물\n\nSeedance 2.5 Blockout to Video (automotive B3 워크플로 기반).\n\n실행 전 확인:\n- 각 Load Image 노드에서 제목에 적힌 파일을 직접 선택 (Comfy Cloud에 업로드)\n- Load Video = `KF-L2-H2-B-RingFrame.mp4`\n- 1080p, 16:9, 8초, 오디오 off. 저렴한 시안은 모델을 Seedance 2.5 Draft / 480p로 바꿔 실행\n- image_3 은 새로 생성할 일출 세트 이미지 SET-B_B-04.png (물 건너에서 본 링 등 하나, 뒤는 물·산·하늘뿐)\n- 의상·얼굴 이미지는 data/refs 의 사본\n- 12/18 v3: 룩 2 \"링에 앉은 인물\"(몸을 화면 왼쪽으로 3/4 돌려 걸터앉기, 손은 링 위). 블록 인물, 실시간 속도\n- 12/18 v6: 아크 + 푸시인(시차), 시작·끝 0.75초 홀드, 완만한 슬로 모션, 1080p·8초. 시안은 720p로 먼저 확인해도 된다"
+   ],
+   "widgets_values_named": {
+    "text": "# K-Fashion KF-L2-H2 링에 앉은 인물\n\nSeedance 2.5 Blockout to Video (automotive B3 워크플로 기반).\n\n실행 전 확인:\n- 각 Load Image 노드에서 제목에 적힌 파일을 직접 선택 (Comfy Cloud에 업로드)\n- Load Video = `KF-L2-H2-B-RingFrame.mp4`\n- 720p, 16:9, 5초, 오디오 off. 저렴한 시안은 모델을 Seedance 2.5 Draft / 480p로 바꿔 실행\n- image_3 은 새로 생성할 일출 세트 이미지 SET-B_B-04.png (물 건너에서 본 링 등 하나, 뒤는 물·산·하늘뿐)\n- 의상·얼굴 이미지는 data/refs 의 사본\n- 12/18 v3: 룩 2 \"링에 앉은 인물\"(정면 걸터앉기). 블록 인물, 실시간 속도"
+   },
+   "color": "#222",
+   "bgcolor": "#000"
+  },
+  {
+   "id": 26,
+   "type": "LoadImage",
+   "pos": [
+    690,
+    130
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      21
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "image_1 — 의상 정면 (data/refs, look-02/outfit_01.png 사본)",
+   "widgets_values": [
+    "KF-ref-look02-front.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "KF-ref-look02-front.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 32,
+   "type": "LoadImage",
+   "pos": [
+    1080,
+    120
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      33
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "image_2 — 얼굴 (data/refs, look-02/model .png 사본)",
+   "widgets_values": [
+    "KF-ref-look02-face.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "KF-ref-look02-face.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 37,
+   "type": "LoadImage",
+   "pos": [
+    690,
+    590
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      40
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "title": "image_3 — SET-B 일출, 링 등 근경 (data/studio_result/SET-B/SET-B_B-04.png, 새로 생성)",
+   "widgets_values": [
+    "SET-B_B-04.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "SET-B_B-04.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 36,
+   "type": "LoadImage",
+   "pos": [
+    1080,
+    590
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 4,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": []
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "image_4 (not used)",
+   "widgets_values": [
+    "subway_eyeless_woman.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "subway_eyeless_woman.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 25,
+   "type": "LoadVideo",
+   "pos": [
+    1570,
+    260
+   ],
+   "size": [
+    340,
+    470
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadVideo"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      39
+     ]
+    }
+   ],
+   "title": "video_1 — blockout KF-L2-H2-B-RingFrame.mp4",
+   "widgets_values": [
+    "KF-L2-H2-B-RingFrame.mp4",
+    "image"
+   ],
+   "widgets_values_named": {
+    "file": "KF-L2-H2-B-RingFrame.mp4",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 24,
+   "type": "ByteDance2ReferenceNodeV2",
+   "pos": [
+    2050,
+    130
+   ],
+   "size": [
+    400,
+    576
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ByteDance2ReferenceNodeV2"
+   },
+   "inputs": [
+    {
+     "name": "model.reference_images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "model.reference_images.image_1",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 21
+    },
+    {
+     "name": "model.reference_images.image_2",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 33
+    },
+    {
+     "name": "model.reference_images.image_3",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 40
+    },
+    {
+     "name": "model.reference_images.image_4",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "name": "model.reference_images.image_5",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "name": "model.reference_videos",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "model.reference_videos.video_1",
+     "shape": 7,
+     "type": "VIDEO",
+     "link": 39
+    },
+    {
+     "name": "model.reference_videos.video_2",
+     "shape": 7,
+     "type": "VIDEO",
+     "link": null
+    },
+    {
+     "name": "model.reference_audios",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "model.reference_audios.audio_1",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": null
+    },
+    {
+     "name": "model.reference_assets",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "model.reference_assets.asset_1",
+     "shape": 7,
+     "type": "STRING",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      19
+     ]
+    },
+    {
+     "name": "draft_task_id",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    "Seedance 2.5",
+    "## Subject\n\nReference definitions. Use these labels exactly in the prompt:\n\n- `image_1`: a full-length studio photograph of the model in the complete outfit, front view, on a plain grey backdrop. It is the only authority for the outfit and the body: the long deep-red quilted coat with fine vertical stitch lines, its white collar band, its black lining and the red tie cords at the chest, worn open; the black cropped top and the black high-waisted wide trousers; the black pointed heeled boots; the gold ring-shaped drop earrings. All kept exactly as shown, on the same sides as shown. Never mirror the outfit. Take nothing else from it: not the grey backdrop, not its floor, not its studio lighting, not its framing, not its standing pose.\n- `image_2`: a close portrait of the same woman. It is the only authority for her face, her skin and her very short cropped dark hair, and for the exact shape of the gold earring. Take nothing else from it, and not its angle.\n- `image_3`: the place and the light only. One tall ring lantern, a broad band of softly glowing white paper panels standing upright on a stone deck over perfectly still water, seen from across the water, with a slim white bench fitted into the lower inner curve of the ring. Behind it there is nothing but nature: the water, low misty hills on the horizon and the open sky. First light of dawn: pale gold and peach near the horizon rising to soft clear blue; the low sun is outside the frame on the left and sends warm light across the scene. The ring and the hills are mirrored in the water. Ignore how it is framed.\n- `video_1`: an 8-second 3D grey-box blockout, a placeholder from the first frame to the last. Final authority for the size and position of the ring in the frame at every moment, where she sits (on the bench in the lower inner curve of the ring), her size and position, the direction of her body, the low height of the view, its curved path, its speed at every moment including the near-still holds at the start and the end, and the duration. The figure in it is only a block figure: it marks her place, her size, the direction of her body and the idea of the pose (seated turned three-quarters towards the left of the frame, knees together, feet on the deck, one hand on the ring behind her, the other on the bench beside her hip). Her exact pose, her limbs and her small movements are NOT copied from it. Never reproduce the grey block figure, the plain glowing hoop, or the flat boxes that stand in for the deck, the hills and the water.\n\nThe composition of every frame comes from `video_1` alone. No frame reproduces the composition or the pose of `image_1`, `image_2` or `image_3`. There is no building in this shot: no pavilion, no walls, only the ring, the deck, the water, the hills and the sky.\n\nSunrise over still water: a woman in a long red quilted coat sits inside a glowing ring lantern as if on a crescent moon, seen from across the water, as the view drifts slowly round and in.\n\n## Action\n\nFollow the framing, the path and the timing of `video_1` exactly, through its final frame. One continuous take in gentle slow motion, as if filmed at a high frame rate and played back at about half speed: the cloth and the earrings move slowly and smoothly, with no jerks and no stutter.\n\n1. Hold. For most of the first second the view is almost still: low across the water, the ring stands on the deck in the centre of the frame, complete, its glow mirrored in the water. She sits inside it, perched on the slim bench in the lower inner curve of the ring, small in the frame, the hills and the dawn sky behind her through the opening. Her body is turned three-quarters towards the left of the frame; her face is turned the same way, towards the low sun, and she looks out across the water.\n2. Move. The view eases into motion and travels in a slow arc around the ring towards the side her face is turned to, closing in and rising a little as it goes. The ring grows and turns very slightly as we come round; the hills and the water slide behind it and behind her, so the ring, the woman and the far shore visibly move against one another. As we come round we see more of her face. A light dawn breeze lifts the edge of the coat and lets it fall, slowly; the gold earrings sway. She lengthens her spine, lifts her chin a fraction and lets her shoulders settle.\n3. Hold. The view eases to a near-stop for the last second: the lower half of the ring cradles her like a crescent, its glowing sides rising out of the top of the frame, and she is held from her boots on the deck to just above her head, her face now in three-quarter view. She is still looking out across the water to the left; she has not looked at us at any moment. The cloth is still moving gently at the last frame.\n\nHer seated pose is that of an experienced fashion model, composed and expensive, never casual. She is perched, not slumped: she sits on the front edge of the bench with her back tall and free, not leaning back against the ring. She sits turned three-quarters towards the left of the frame, not square to us: her hips and knees point to the left and a little towards us, one shoulder is nearer to the lens than the other, and her torso makes a gentle twist, her face held in three-quarter view and looking away to the left. Her knees are together, so the legs make one long diagonal line down to the deck; both feet rest on the deck, one a little further forward with the toe pointed, never dangling. Her hands are not symmetrical and neither rests on her legs: the arm on the right of the frame reaches back, long and almost straight, its hand placed lightly on the ring behind her; the other hand rests on the bench beside her hip, fingers relaxed over its front edge. Her hands are never on her knees, never in her lap and never between her legs. The open coat falls from her shoulders, drapes over the bench on both sides and spills down over its front edge to the deck, showing its black lining; the white collar band and the red tie cords stay as in `image_1`. She carries herself like a runway model: spine tall, chest open, shoulders back and down, neck long, chin level, her head balanced directly above her shoulders. Never stooped, never round-shouldered, never with the head pushed forward. She is alive, not a statue: she breathes, settles, blinks. The outfit keeps exactly the design of `image_1` in every frame.\n\nHer gaze is fixed to the side for the whole shot. Her face stays in three-quarter view, turned towards the left of the frame, and her eyes rest on a point far away across the water, towards the low sun. She never looks at the lens, not even for an instant: no glance towards us, no eye contact, no turning of the head towards us. Her eyes do not wander; she only blinks, slowly, once or twice.\n\nThe ring is a solid sculptural object: a rigid frame clad in white paper panels, glowing softly and evenly from inside, with a slim, solid white bench built into its lower inner curve. The bench carries her weight without bending or sagging, and the ring stays a perfect circle. The sun itself is never in the picture.\n\nShe belongs to the place. The low sun lights her from the left, warm on her cheek, her collar and the red quilting; the glowing ring wraps a soft, even light around her from all sides, like a halo; the cool sky fills the shadows. Her face and the red of the coat are clearly readable at every moment, never a dark silhouette. The ring, with her in it, is mirrored in the still water.\n\n## Framing\n\nWidescreen 16:9. A long-lens view from low over the water, about half a metre above the deck, looking slightly up at the ring, exactly as in `video_1`.\n\nThe move is a slow arc combined with a push-in: the view itself travels, curving around the ring through a small angle from just right of the ring's axis round to the left, while it comes about two metres closer and rises a little. Because the view really travels, there is parallax and depth: the near edge of the deck and the ring pass faster than the far hills, and the opening of the ring shifts against the sky. The lens tightens only a touch on top of the move. It is not a zoom and never looks like one.\n\nTiming: an almost still hold at the start, a long, smooth, unhurried move that eases in and eases out, and an almost still hold at the end. No sudden starts or stops.\n\nExtent: from first frame to last the ring grows by a little more than half, from a complete circle with water and sky around it, to a frame in which only the lower half of the ring is seen, cradling her, with the band of the ring across the bottom of the frame and its two sides curving up and out of the top. The ring stays in the centre of the frame throughout; she sits in the middle of the bench.\n\nSmooth and steady, floating, with only the faint living drift shown in `video_1`. No cuts, no fast zoom, no snap, no pan away from her, no handheld shake.\n\n## Look\n\nPhotoreal live-action fashion film in gentle slow motion, not a render and not a composite: the measured, floating move of a luxury fashion campaign.\n\nLight and contrast: the low sun, out of frame on the left, is the key light. It rakes across her from the side, so every stitch line of the red quilting catches a fine highlight and casts a fine shadow, the white collar band glows, and her cheekbone and jaw are modelled with a soft edge of warm light. The glowing ring is the fill: a soft, even wrap that lifts the shadow side of her face and the black lining. The blacks of the top, the trousers and the boots are deep but keep their detail and the sheen of the cloth. Gentle, rich contrast; nothing flat, nothing washed out, nothing crushed.\n\nDetail: crisp and finely resolved. Real skin texture with pores, no waxy smoothing. The weave and quilting of the coat, the polish of the boots and the gleam of the gold earrings are distinct. Long-lens perspective: she and the ring are sharp, the hills are compressed close behind them and soft with distance and mist.\n\nSunrise as in `image_3`: pale gold and peach at the horizon, soft blue above, long warm highlights on the water. The deep red of the coat is the one strong colour in the frame. No text, no captions, no logos, no graphics, no other people, no sun disc, no buildings, no boats, no birds, no film equipment of any kind anywhere in the picture.\n",
+    "1080p",
+    "16:9",
+    8,
+    false,
+    "reference",
+    "mp4",
+    true,
+    false,
+    1407088843,
+    "randomize",
+    false
+   ],
+   "widgets_values_named": {
+    "model": "Seedance 2.5",
+    "model.prompt": "## Subject\n\nReference definitions. Use these labels exactly in the prompt:\n\n- `image_1`: a full-length studio photograph of the model in the complete outfit, front view, on a plain grey backdrop. It is the only authority for the outfit and the body: the long deep-red quilted coat with fine vertical stitch lines, its white collar band, its black lining and the red tie cords at the chest, worn open; the black cropped top and the black high-waisted wide trousers; the black pointed heeled boots; the gold ring-shaped drop earrings. All kept exactly as shown, on the same sides as shown. Never mirror the outfit. Take nothing else from it: not the grey backdrop, not its floor, not its studio lighting, not its framing, not its standing pose.\n- `image_2`: a close portrait of the same woman. It is the only authority for her face, her skin and her very short cropped dark hair, and for the exact shape of the gold earring. Take nothing else from it, and not its angle.\n- `image_3`: the place and the light only. One tall ring lantern, a broad band of softly glowing white paper panels standing upright on a stone deck over perfectly still water, seen from across the water, with a slim white bench fitted into the lower inner curve of the ring. Behind it there is nothing but nature: the water, low misty hills on the horizon and the open sky. First light of dawn: pale gold and peach near the horizon rising to soft clear blue; the low sun is outside the frame on the left and sends warm light across the scene. The ring and the hills are mirrored in the water. Ignore how it is framed.\n- `video_1`: an 8-second 3D grey-box blockout, a placeholder from the first frame to the last. Final authority for the size and position of the ring in the frame at every moment, where she sits (on the bench in the lower inner curve of the ring), her size and position, the direction of her body, the low height of the view, its curved path, its speed at every moment including the near-still holds at the start and the end, and the duration. The figure in it is only a block figure: it marks her place, her size, the direction of her body and the idea of the pose (seated turned three-quarters towards the left of the frame, knees together, feet on the deck, one hand on the ring behind her, the other on the bench beside her hip). Her exact pose, her limbs and her small movements are NOT copied from it. Never reproduce the grey block figure, the plain glowing hoop, or the flat boxes that stand in for the deck, the hills and the water.\n\nThe composition of every frame comes from `video_1` alone. No frame reproduces the composition or the pose of `image_1`, `image_2` or `image_3`. There is no building in this shot: no pavilion, no walls, only the ring, the deck, the water, the hills and the sky.\n\nSunrise over still water: a woman in a long red quilted coat sits inside a glowing ring lantern as if on a crescent moon, seen from across the water, as the view drifts slowly round and in.\n\n## Action\n\nFollow the framing, the path and the timing of `video_1` exactly, through its final frame. One continuous take in gentle slow motion, as if filmed at a high frame rate and played back at about half speed: the cloth and the earrings move slowly and smoothly, with no jerks and no stutter.\n\n1. Hold. For most of the first second the view is almost still: low across the water, the ring stands on the deck in the centre of the frame, complete, its glow mirrored in the water. She sits inside it, perched on the slim bench in the lower inner curve of the ring, small in the frame, the hills and the dawn sky behind her through the opening. Her body is turned three-quarters towards the left of the frame; her face is turned the same way, towards the low sun, and she looks out across the water.\n2. Move. The view eases into motion and travels in a slow arc around the ring towards the side her face is turned to, closing in and rising a little as it goes. The ring grows and turns very slightly as we come round; the hills and the water slide behind it and behind her, so the ring, the woman and the far shore visibly move against one another. As we come round we see more of her face. A light dawn breeze lifts the edge of the coat and lets it fall, slowly; the gold earrings sway. She lengthens her spine, lifts her chin a fraction and lets her shoulders settle.\n3. Hold. The view eases to a near-stop for the last second: the lower half of the ring cradles her like a crescent, its glowing sides rising out of the top of the frame, and she is held from her boots on the deck to just above her head, her face now in three-quarter view. She is still looking out across the water to the left; she has not looked at us at any moment. The cloth is still moving gently at the last frame.\n\nHer seated pose is that of an experienced fashion model, composed and expensive, never casual. She is perched, not slumped: she sits on the front edge of the bench with her back tall and free, not leaning back against the ring. She sits turned three-quarters towards the left of the frame, not square to us: her hips and knees point to the left and a little towards us, one shoulder is nearer to the lens than the other, and her torso makes a gentle twist, her face held in three-quarter view and looking away to the left. Her knees are together, so the legs make one long diagonal line down to the deck; both feet rest on the deck, one a little further forward with the toe pointed, never dangling. Her hands are not symmetrical and neither rests on her legs: the arm on the right of the frame reaches back, long and almost straight, its hand placed lightly on the ring behind her; the other hand rests on the bench beside her hip, fingers relaxed over its front edge. Her hands are never on her knees, never in her lap and never between her legs. The open coat falls from her shoulders, drapes over the bench on both sides and spills down over its front edge to the deck, showing its black lining; the white collar band and the red tie cords stay as in `image_1`. She carries herself like a runway model: spine tall, chest open, shoulders back and down, neck long, chin level, her head balanced directly above her shoulders. Never stooped, never round-shouldered, never with the head pushed forward. She is alive, not a statue: she breathes, settles, blinks. The outfit keeps exactly the design of `image_1` in every frame.\n\nHer gaze is fixed to the side for the whole shot. Her face stays in three-quarter view, turned towards the left of the frame, and her eyes rest on a point far away across the water, towards the low sun. She never looks at the lens, not even for an instant: no glance towards us, no eye contact, no turning of the head towards us. Her eyes do not wander; she only blinks, slowly, once or twice.\n\nThe ring is a solid sculptural object: a rigid frame clad in white paper panels, glowing softly and evenly from inside, with a slim, solid white bench built into its lower inner curve. The bench carries her weight without bending or sagging, and the ring stays a perfect circle. The sun itself is never in the picture.\n\nShe belongs to the place. The low sun lights her from the left, warm on her cheek, her collar and the red quilting; the glowing ring wraps a soft, even light around her from all sides, like a halo; the cool sky fills the shadows. Her face and the red of the coat are clearly readable at every moment, never a dark silhouette. The ring, with her in it, is mirrored in the still water.\n\n## Framing\n\nWidescreen 16:9. A long-lens view from low over the water, about half a metre above the deck, looking slightly up at the ring, exactly as in `video_1`.\n\nThe move is a slow arc combined with a push-in: the view itself travels, curving around the ring through a small angle from just right of the ring's axis round to the left, while it comes about two metres closer and rises a little. Because the view really travels, there is parallax and depth: the near edge of the deck and the ring pass faster than the far hills, and the opening of the ring shifts against the sky. The lens tightens only a touch on top of the move. It is not a zoom and never looks like one.\n\nTiming: an almost still hold at the start, a long, smooth, unhurried move that eases in and eases out, and an almost still hold at the end. No sudden starts or stops.\n\nExtent: from first frame to last the ring grows by a little more than half, from a complete circle with water and sky around it, to a frame in which only the lower half of the ring is seen, cradling her, with the band of the ring across the bottom of the frame and its two sides curving up and out of the top. The ring stays in the centre of the frame throughout; she sits in the middle of the bench.\n\nSmooth and steady, floating, with only the faint living drift shown in `video_1`. No cuts, no fast zoom, no snap, no pan away from her, no handheld shake.\n\n## Look\n\nPhotoreal live-action fashion film in gentle slow motion, not a render and not a composite: the measured, floating move of a luxury fashion campaign.\n\nLight and contrast: the low sun, out of frame on the left, is the key light. It rakes across her from the side, so every stitch line of the red quilting catches a fine highlight and casts a fine shadow, the white collar band glows, and her cheekbone and jaw are modelled with a soft edge of warm light. The glowing ring is the fill: a soft, even wrap that lifts the shadow side of her face and the black lining. The blacks of the top, the trousers and the boots are deep but keep their detail and the sheen of the cloth. Gentle, rich contrast; nothing flat, nothing washed out, nothing crushed.\n\nDetail: crisp and finely resolved. Real skin texture with pores, no waxy smoothing. The weave and quilting of the coat, the polish of the boots and the gleam of the gold earrings are distinct. Long-lens perspective: she and the ring are sharp, the hills are compressed close behind them and soft with distance and mist.\n\nSunrise as in `image_3`: pale gold and peach at the horizon, soft blue above, long warm highlights on the water. The deep red of the coat is the one strong colour in the frame. No text, no captions, no logos, no graphics, no other people, no sun disc, no buildings, no boats, no birds, no film equipment of any kind anywhere in the picture.\n",
+    "model.resolution": "1080p",
+    "model.ratio": "16:9",
+    "model.duration": 8,
+    "model.generate_audio": false,
+    "model.task_type": "reference",
+    "model.output_format": "mp4",
+    "model.auto_downscale": true,
+    "model.auto_upscale": false,
+    "seed": 1407088843,
+    "control_after_generate": "randomize",
+    "watermark": false
+   },
+   "color": "#432",
+   "bgcolor": "#653",
+   "title": "Seedance 2.5 Reference (Blockout to Video) — Seedance2.5_blockout_KF-L2-H2-ring-frame"
+  },
+  {
+   "id": 16,
+   "type": "SaveVideo",
+   "pos": [
+    2570,
+    130
+   ],
+   "size": [
+    600,
+    106
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "properties": {},
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 19
+    }
+   ],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    "video/Seedance2.5_blockout_KF-L2-H2-ring-frame",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "video/Seedance2.5_blockout_KF-L2-H2-ring-frame",
+    "format": "auto",
+    "format.codec": "auto",
+    "codec": "auto"
+   }
+  }
+ ],
+ "links": [
+  [
+   21,
+   26,
+   0,
+   24,
+   1,
+   "IMAGE"
+  ],
+  [
+   39,
+   25,
+   0,
+   24,
+   7,
+   "VIDEO"
+  ],
+  [
+   33,
+   32,
+   0,
+   24,
+   2,
+   "IMAGE"
+  ],
+  [
+   40,
+   37,
+   0,
+   24,
+   3,
+   "IMAGE"
+  ],
+  [
+   19,
+   24,
+   0,
+   16,
+   0,
+   "VIDEO"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "Reference Images",
+   "bounding": [
+    640,
+    0,
+    830,
+    1018
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "Reference Video",
+   "bounding": [
+    1500,
+    0,
+    450,
+    1018
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "Seedance 2.5",
+   "bounding": [
+    1980,
+    0,
+    510,
+    1018
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.6059638794969204,
+   "offset": [
+    406.8542292540617,
+    401.5033106479963
+   ]
+  },
+  "frontendVersion": "1.62.2",
+  "VHS_KeepIntermediate": true,
+  "VHS_MetadataImage": true,
+  "VHS_latentpreview": false,
+  "VHS_latentpreviewrate": 0
+ },
+ "version": 0.4
+}

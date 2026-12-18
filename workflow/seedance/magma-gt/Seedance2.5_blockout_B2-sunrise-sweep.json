@@ -1,0 +1,526 @@
+{
+ "id": "691b0f14-64df-4a9f-b3f5-411c37b942d7",
+ "revision": 0,
+ "last_node_id": 99,
+ "last_link_id": 41,
+ "nodes": [
+  {
+   "id": 99,
+   "type": "MarkdownNote",
+   "pos": [
+    0,
+    20
+   ],
+   "size": [
+    560,
+    660
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {},
+   "inputs": [],
+   "outputs": [],
+   "title": "How to use this template",
+   "widgets_values": [
+    "# Seedance 2.5: Blockout to Video\n\n## Input Assets\n- [subway_blockout.mp4](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/subway_blockout.mp4)\n- [subway_pov_woman.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/subway_pov_woman.png)\n- [subway_interior.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/subway_interior.png)\n- [subway_passengers.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/subway_passengers.png)\n- [subway_eyeless_woman.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/subway_eyeless_woman.png)\n\n## What it does\nA grey-box 3D blockout drives the camera, blocking and timing. Reference images define\nwho and what is in the shot. Seedance 2.5 renders the finished 21-second clip with sound.\n\n## The technique\n- `video_1` is the authority for camera path, shot order and pacing. Say so in the prompt\n  and never restate the timing yourself.\n- Give every reference image a named role in the first lines of the prompt: wardrobe,\n  environment, character. Unnamed references get merged or ignored.\n- Rule out what would fight the blockout (extra shots, extra appearances) inside the\n  prompt instead of leaving it to chance.\n- Quote dialogue word for word, and ask for language and voice in a separate line.\n\n## How to use\n1. Connect the blockout to `video_1`, or any clip whose camera and timing you want kept.\n2. Connect one image per character, prop or location to `image_1`, `image_2` and so on.\n   One run takes up to 30 images, 10 videos and 10 audio clips, 30 seconds of reference\n   video in total.\n3. Rewrite the prompt sections: reference roles, action beats, camera, audio.\n4. Set duration to the blockout length, 4 to 30 seconds, and keep `task_type` on reference.\n5. Queue it. This is a Partner Node, so each run spends Comfy Credits.\n\n## Note\nKeep `auto_downscale` on to shrink reference videos that exceed the pixel budget of the\nselected resolution.\n"
+   ],
+   "widgets_values_named": {
+    "text": "# Seedance 2.5: Blockout to Video\n\n## Input Assets\n- [subway_blockout.mp4](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/subway_blockout.mp4)\n- [subway_pov_woman.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/subway_pov_woman.png)\n- [subway_interior.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/subway_interior.png)\n- [subway_passengers.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/subway_passengers.png)\n- [subway_eyeless_woman.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/subway_eyeless_woman.png)\n\n## What it does\nA grey-box 3D blockout drives the camera, blocking and timing. Reference images define\nwho and what is in the shot. Seedance 2.5 renders the finished 21-second clip with sound.\n\n## The technique\n- `video_1` is the authority for camera path, shot order and pacing. Say so in the prompt\n  and never restate the timing yourself.\n- Give every reference image a named role in the first lines of the prompt: wardrobe,\n  environment, character. Unnamed references get merged or ignored.\n- Rule out what would fight the blockout (extra shots, extra appearances) inside the\n  prompt instead of leaving it to chance.\n- Quote dialogue word for word, and ask for language and voice in a separate line.\n\n## How to use\n1. Connect the blockout to `video_1`, or any clip whose camera and timing you want kept.\n2. Connect one image per character, prop or location to `image_1`, `image_2` and so on.\n   One run takes up to 30 images, 10 videos and 10 audio clips, 30 seconds of reference\n   video in total.\n3. Rewrite the prompt sections: reference roles, action beats, camera, audio.\n4. Set duration to the blockout length, 4 to 30 seconds, and keep `task_type` on reference.\n5. Queue it. This is a Partner Node, so each run spends Comfy Credits.\n\n## Note\nKeep `auto_downscale` on to shrink reference videos that exceed the pixel budget of the\nselected resolution.\n"
+   },
+   "color": "#222",
+   "bgcolor": "#000"
+  },
+  {
+   "id": 26,
+   "type": "LoadImage",
+   "pos": [
+    690,
+    130
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      21
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "Load Image (subway_pov_woman.png)",
+   "widgets_values": [
+    "a0ee9598e2e83fd3aae9153f24a275a631e1cb5e9b257bd012067a4d6d14084c.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "a0ee9598e2e83fd3aae9153f24a275a631e1cb5e9b257bd012067a4d6d14084c.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 32,
+   "type": "LoadImage",
+   "pos": [
+    1080,
+    120
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      33
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "Load Image (subway_interior.png)",
+   "widgets_values": [
+    "subway_interior.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "subway_interior.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 37,
+   "type": "LoadImage",
+   "pos": [
+    690,
+    590
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 4,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      40
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "title": "Load Image (subway_passengers.png)",
+   "widgets_values": [
+    "subway_passengers.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "subway_passengers.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 36,
+   "type": "LoadImage",
+   "pos": [
+    1080,
+    590
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 4,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      41
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "Load Image (subway_eyeless_woman.png)",
+   "widgets_values": [
+    "subway_eyeless_woman.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "subway_eyeless_woman.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 25,
+   "type": "LoadVideo",
+   "pos": [
+    1570,
+    260
+   ],
+   "size": [
+    340,
+    470
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadVideo"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      39
+     ]
+    }
+   ],
+   "title": "Load Video (subway_blockout.mp4)",
+   "widgets_values": [
+    "44940f8571c74c1f342c55e5be4d58040a48b15cc412c6c64494907dff7838d7.mp4",
+    "image"
+   ],
+   "widgets_values_named": {
+    "file": "44940f8571c74c1f342c55e5be4d58040a48b15cc412c6c64494907dff7838d7.mp4",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 24,
+   "type": "ByteDance2ReferenceNodeV2",
+   "pos": [
+    2050,
+    130
+   ],
+   "size": [
+    400,
+    576
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ByteDance2ReferenceNodeV2"
+   },
+   "inputs": [
+    {
+     "name": "model.reference_images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "model.reference_images.image_1",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 21
+    },
+    {
+     "name": "model.reference_images.image_2",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 33
+    },
+    {
+     "name": "model.reference_images.image_3",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 40
+    },
+    {
+     "name": "model.reference_images.image_4",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 41
+    },
+    {
+     "name": "model.reference_images.image_5",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "name": "model.reference_videos",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "model.reference_videos.video_1",
+     "shape": 7,
+     "type": "VIDEO",
+     "link": 39
+    },
+    {
+     "name": "model.reference_videos.video_2",
+     "shape": 7,
+     "type": "VIDEO",
+     "link": null
+    },
+    {
+     "name": "model.reference_audios",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "model.reference_audios.audio_1",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": null
+    },
+    {
+     "name": "model.reference_assets",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "model.reference_assets.asset_1",
+     "shape": 7,
+     "type": "STRING",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      19
+     ]
+    },
+    {
+     "name": "draft_task_id",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    "Seedance 2.5",
+    "## Subject\n\nReference definitions. Use these labels exactly in the prompt:\n\n- `image_1`: the hero car seen from its right side, in full profile. It is the authority for everything on the flank: exact body shape and proportions, the shoulder line, the door and its cut lines, the side intake behind the door, the mirror and its stalk, the glasshouse and the boat-tail roof, red-leaning orange metallic paint, and the dark wheels with their exact spoke design and brake calipers, all kept exactly.\n- `image_2`: the same car seen from the front three-quarter, and the place. Take from it the front end that comes into view at the end of the shot: the thin twin-line lamps and the front fender, kept exactly. Also take the place and the final light from it: a wet two-lane Alpine mountain road at dawn, a galvanised steel guardrail on the valley side, a deep valley with layered hazy ridges and snow-capped peaks beyond, low warm sun and a pale clear sky.\n- `video_1`: 4-second 3D grey-box blockout, a placeholder from the first frame to the last. Final authority for the position, height and travel of the view, how close it is to the car, which part of the car is in frame at each moment, the car's speed, the way its body rides over the road, the small movements of the view itself, the moment the light comes up, shot order and duration. It decides only when the light changes, never where the light comes from: ignore the direction of the lighting on its placeholder car. Everything visible in it is a stand-in: never copy the blocky placeholder body, the flat grey surfaces, the flat cut-out mountain silhouettes or the plain blurred discs that stand in for the wheels.\n\nA low two-seat mid-engine GT coupe, the car of `image_1` and `image_2`, drives fast along a wet Alpine road, seen close from its right side, the shaded side, as the sun rises beyond it on the far side of the car.\n\n## Action\n\nFollow `video_1` beat for beat, through its final frame. Do not add, remove or retime shots, and do not let the motion settle or freeze before the end.\n\n1. We travel beside the car at its own speed, close to its right flank, level with the door: the rear wheel and rear shoulder on the left of the frame, the door and the mirror in the middle, the nose pointing to the right of the frame. The light is cold and flat, the blue-grey of the minutes before sunrise. The paint is muted and dark, the valley behind the car is in shadow.\n2. The sun breaks over the mountains on the far side of the car, beyond the valley. It is behind the car as we see it, so the car is backlit. The warm golden light does not fall on the flank that faces us. It catches only the edges that face the sun: a thin bright rim runs along the roof line, the top of the front fender, the upper edge of the shoulder and the top of the mirror, arriving at the nose first and travelling back to the tail. Sunlight comes through the cabin glass from the far side and outlines the driver. The flank that faces us stays in soft open shade and simply lifts from dull to rich orange as the sky brightens, with the glow of the sky and the wet road reflected softly along the door.\n3. While this happens we creep slowly forward along the body, so the rear wheel leaves the frame on the left and the front wheel and front fender arrive on the right.\n4. On the last frame the car is backlit by full warm dawn light, its upper edges rimmed in gold, the side facing us still in soft shade, the front wheel and the start of the lamp line are in view, and car and view are still travelling at speed.\n\nThe car is moving fast and it shows in every frame:\n- The wheels spin fast with strong rotation blur, but the wheel design stays intact and readable as the same dark wheel from `image_1`: spokes blurred by rotation, never melted, smeared into a plain disc or redrawn as a turbine. Brake calipers stay still behind the spokes.\n- A driver is at the wheel: one person, seen only as a dark silhouette through the tinted side glass, sitting on the far side of the cabin, the side the sun is on (the car is left-hand drive), head and shoulders visible, hands on the steering wheel, looking ahead. The near seat is empty. The silhouette stays in place and moves only slightly with the car. The cabin is never empty.\n- A low veil of fine spray trails from the tyres along the wet road.\n- The body rides its suspension over the joints and ripples of the road with small quick movements, as shown in `video_1`.\n- Behind the car the guardrail posts flick past and the near ground streaks with speed, while the distant ridges drift by slowly.\n\nThe speed and the size of the car in frame stay exactly as in `video_1`. The car runs straight and steady in its lane: no drift, no slide, no tyre smoke.\n\n## Framing\n\nThe view travels in the next lane beside the car at exactly the car's speed, at door height, looking straight across at its right flank, exactly as in `video_1`. It moves like a view carried on a vehicle driving the same road: it rides the surface with the small rises, dips and fine vibration shown in `video_1`, never gliding like a drone or a render. It only creeps forward along the car, slowly, from the rear shoulder to the front fender. One continuous take, no cuts, no zoom. The car fills most of the frame for the whole shot and is never seen whole. `image_1` and `image_2` are look references, not framing references.\n\nThe car is the only vehicle on the road. Nothing stands between us and the car.\n\n## Look\n\nPhotoreal live action, not a render. The light changes once, smoothly, inside the shot: it begins as cool, shadowless pre-dawn light with a grey-blue sky, and ends as the warm low sunlight of `image_2` with a pale clear sky and glossy reflections on the wet asphalt. The change is the light of a real sunrise reaching the road, not a colour-grade fade. One light source only, and it is consistent: the sun is low on the far side of the car, on the valley side, behind the car from where we look. Everything obeys it: the side of the car that faces us is never in direct sunlight and carries no hard sun highlight, the car's long soft shadow falls on the road toward us, between the car and the viewpoint, and the guardrail and the ridges beyond the car are seen against the bright sky. Shot at a slow shutter for speed: heavy horizontal motion blur on the guardrail and the road, strong rotation blur on the wheels, car body sharp. The sun itself is never in the frame. No lens flare, no starbursts. No text, no captions, no graphics, no other vehicles, no people outside the car, no film equipment of any kind anywhere in the picture.\n",
+    "1080p",
+    "16:9",
+    4,
+    false,
+    "reference",
+    "mp4",
+    true,
+    false,
+    1407088843,
+    "randomize",
+    false
+   ],
+   "widgets_values_named": {
+    "model": "Seedance 2.5",
+    "model.prompt": "## Subject\n\nReference definitions. Use these labels exactly in the prompt:\n\n- `image_1`: the hero car seen from its right side, in full profile. It is the authority for everything on the flank: exact body shape and proportions, the shoulder line, the door and its cut lines, the side intake behind the door, the mirror and its stalk, the glasshouse and the boat-tail roof, red-leaning orange metallic paint, and the dark wheels with their exact spoke design and brake calipers, all kept exactly.\n- `image_2`: the same car seen from the front three-quarter, and the place. Take from it the front end that comes into view at the end of the shot: the thin twin-line lamps and the front fender, kept exactly. Also take the place and the final light from it: a wet two-lane Alpine mountain road at dawn, a galvanised steel guardrail on the valley side, a deep valley with layered hazy ridges and snow-capped peaks beyond, low warm sun and a pale clear sky.\n- `video_1`: 4-second 3D grey-box blockout, a placeholder from the first frame to the last. Final authority for the position, height and travel of the view, how close it is to the car, which part of the car is in frame at each moment, the car's speed, the way its body rides over the road, the small movements of the view itself, the moment the light comes up, shot order and duration. It decides only when the light changes, never where the light comes from: ignore the direction of the lighting on its placeholder car. Everything visible in it is a stand-in: never copy the blocky placeholder body, the flat grey surfaces, the flat cut-out mountain silhouettes or the plain blurred discs that stand in for the wheels.\n\nA low two-seat mid-engine GT coupe, the car of `image_1` and `image_2`, drives fast along a wet Alpine road, seen close from its right side, the shaded side, as the sun rises beyond it on the far side of the car.\n\n## Action\n\nFollow `video_1` beat for beat, through its final frame. Do not add, remove or retime shots, and do not let the motion settle or freeze before the end.\n\n1. We travel beside the car at its own speed, close to its right flank, level with the door: the rear wheel and rear shoulder on the left of the frame, the door and the mirror in the middle, the nose pointing to the right of the frame. The light is cold and flat, the blue-grey of the minutes before sunrise. The paint is muted and dark, the valley behind the car is in shadow.\n2. The sun breaks over the mountains on the far side of the car, beyond the valley. It is behind the car as we see it, so the car is backlit. The warm golden light does not fall on the flank that faces us. It catches only the edges that face the sun: a thin bright rim runs along the roof line, the top of the front fender, the upper edge of the shoulder and the top of the mirror, arriving at the nose first and travelling back to the tail. Sunlight comes through the cabin glass from the far side and outlines the driver. The flank that faces us stays in soft open shade and simply lifts from dull to rich orange as the sky brightens, with the glow of the sky and the wet road reflected softly along the door.\n3. While this happens we creep slowly forward along the body, so the rear wheel leaves the frame on the left and the front wheel and front fender arrive on the right.\n4. On the last frame the car is backlit by full warm dawn light, its upper edges rimmed in gold, the side facing us still in soft shade, the front wheel and the start of the lamp line are in view, and car and view are still travelling at speed.\n\nThe car is moving fast and it shows in every frame:\n- The wheels spin fast with strong rotation blur, but the wheel design stays intact and readable as the same dark wheel from `image_1`: spokes blurred by rotation, never melted, smeared into a plain disc or redrawn as a turbine. Brake calipers stay still behind the spokes.\n- A driver is at the wheel: one person, seen only as a dark silhouette through the tinted side glass, sitting on the far side of the cabin, the side the sun is on (the car is left-hand drive), head and shoulders visible, hands on the steering wheel, looking ahead. The near seat is empty. The silhouette stays in place and moves only slightly with the car. The cabin is never empty.\n- A low veil of fine spray trails from the tyres along the wet road.\n- The body rides its suspension over the joints and ripples of the road with small quick movements, as shown in `video_1`.\n- Behind the car the guardrail posts flick past and the near ground streaks with speed, while the distant ridges drift by slowly.\n\nThe speed and the size of the car in frame stay exactly as in `video_1`. The car runs straight and steady in its lane: no drift, no slide, no tyre smoke.\n\n## Framing\n\nThe view travels in the next lane beside the car at exactly the car's speed, at door height, looking straight across at its right flank, exactly as in `video_1`. It moves like a view carried on a vehicle driving the same road: it rides the surface with the small rises, dips and fine vibration shown in `video_1`, never gliding like a drone or a render. It only creeps forward along the car, slowly, from the rear shoulder to the front fender. One continuous take, no cuts, no zoom. The car fills most of the frame for the whole shot and is never seen whole. `image_1` and `image_2` are look references, not framing references.\n\nThe car is the only vehicle on the road. Nothing stands between us and the car.\n\n## Look\n\nPhotoreal live action, not a render. The light changes once, smoothly, inside the shot: it begins as cool, shadowless pre-dawn light with a grey-blue sky, and ends as the warm low sunlight of `image_2` with a pale clear sky and glossy reflections on the wet asphalt. The change is the light of a real sunrise reaching the road, not a colour-grade fade. One light source only, and it is consistent: the sun is low on the far side of the car, on the valley side, behind the car from where we look. Everything obeys it: the side of the car that faces us is never in direct sunlight and carries no hard sun highlight, the car's long soft shadow falls on the road toward us, between the car and the viewpoint, and the guardrail and the ridges beyond the car are seen against the bright sky. Shot at a slow shutter for speed: heavy horizontal motion blur on the guardrail and the road, strong rotation blur on the wheels, car body sharp. The sun itself is never in the frame. No lens flare, no starbursts. No text, no captions, no graphics, no other vehicles, no people outside the car, no film equipment of any kind anywhere in the picture.\n",
+    "model.resolution": "1080p",
+    "model.ratio": "16:9",
+    "model.duration": 4,
+    "model.generate_audio": false,
+    "model.task_type": "reference",
+    "model.output_format": "mp4",
+    "model.auto_downscale": true,
+    "model.auto_upscale": false,
+    "seed": 1407088843,
+    "control_after_generate": "randomize",
+    "watermark": false
+   },
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 16,
+   "type": "SaveVideo",
+   "pos": [
+    2570,
+    130
+   ],
+   "size": [
+    600,
+    106
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "properties": {},
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 19
+    }
+   ],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    "video/Seedance2.5_blockout_B2-sunrise-sweep",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "video/Seedance2.5_blockout_B2-sunrise-sweep",
+    "format": "auto",
+    "format.codec": "auto",
+    "codec": "auto"
+   }
+  }
+ ],
+ "links": [
+  [
+   21,
+   26,
+   0,
+   24,
+   1,
+   "IMAGE"
+  ],
+  [
+   39,
+   25,
+   0,
+   24,
+   7,
+   "VIDEO"
+  ],
+  [
+   33,
+   32,
+   0,
+   24,
+   2,
+   "IMAGE"
+  ],
+  [
+   40,
+   37,
+   0,
+   24,
+   3,
+   "IMAGE"
+  ],
+  [
+   41,
+   36,
+   0,
+   24,
+   4,
+   "IMAGE"
+  ],
+  [
+   19,
+   24,
+   0,
+   16,
+   0,
+   "VIDEO"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "Reference Images",
+   "bounding": [
+    640,
+    0,
+    830,
+    1018
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "Reference Video",
+   "bounding": [
+    1500,
+    0,
+    450,
+    1018
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "Seedance 2.5",
+   "bounding": [
+    1980,
+    0,
+    510,
+    1018
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.6059638794969204,
+   "offset": [
+    406.8542292540617,
+    401.5033106479963
+   ]
+  },
+  "frontendVersion": "1.62.2",
+  "VHS_KeepIntermediate": true,
+  "VHS_MetadataImage": true,
+  "VHS_latentpreview": false,
+  "VHS_latentpreviewrate": 0
+ },
+ "version": 0.4
+}

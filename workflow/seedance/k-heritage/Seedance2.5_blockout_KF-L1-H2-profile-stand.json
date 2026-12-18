@@ -1,0 +1,527 @@
+{
+ "id": "691b0f14-64df-4a9f-b3f5-411c37b942d7",
+ "revision": 0,
+ "last_node_id": 99,
+ "last_link_id": 41,
+ "nodes": [
+  {
+   "id": 99,
+   "type": "MarkdownNote",
+   "pos": [
+    0,
+    20
+   ],
+   "size": [
+    560,
+    660
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {},
+   "inputs": [],
+   "outputs": [],
+   "title": "How to use this template",
+   "widgets_values": [
+    "# K-Fashion KF-L1-H2 옆얼굴 스탠딩\n\nSeedance 2.5 Blockout to Video (automotive B3 워크플로 기반).\n\n실행 전 확인:\n- 각 Load Image 노드에서 제목에 적힌 파일을 직접 선택 (Comfy Cloud에 업로드)\n- Load Video = `KF-L1-H2-B-ProfileStand.mp4`\n- 720p, 16:9, 5초, 오디오 off. 저렴한 시안은 모델을 Seedance 2.5 Draft / 480p로 바꿔 실행\n- 세트 이미지는 장소·빛 참조용이라 9:16 그대로 쓴다\n- 얼굴·측면·비녀 이미지는 k-fashion/refs 의 사본\n- 12/18: 룩 1, SET-E. 고정 시점, 블록 인물(포즈는 생성에 맡김), 실시간 속도"
+   ],
+   "widgets_values_named": {
+    "text": "# K-Fashion KF-L1-H2 옆얼굴 스탠딩\n\nSeedance 2.5 Blockout to Video (automotive B3 워크플로 기반).\n\n실행 전 확인:\n- 각 Load Image 노드에서 제목에 적힌 파일을 직접 선택 (Comfy Cloud에 업로드)\n- Load Video = `KF-L1-H2-B-ProfileStand.mp4`\n- 720p, 16:9, 5초, 오디오 off. 저렴한 시안은 모델을 Seedance 2.5 Draft / 480p로 바꿔 실행\n- 세트 이미지는 장소·빛 참조용이라 9:16 그대로 쓴다\n- 얼굴·측면·비녀 이미지는 k-fashion/refs 의 사본\n- 12/18: 룩 1, SET-E. 고정 시점, 블록 인물(포즈는 생성에 맡김), 실시간 속도"
+   },
+   "color": "#222",
+   "bgcolor": "#000"
+  },
+  {
+   "id": 26,
+   "type": "LoadImage",
+   "pos": [
+    690,
+    130
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      21
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "image_1 — 얼굴 (k-fashion/refs, look-01/model.png 사본)",
+   "widgets_values": [
+    "KF-ref-look01-face.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "KF-ref-look01-face.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 32,
+   "type": "LoadImage",
+   "pos": [
+    1080,
+    120
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      33
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "image_2 — 측면 전신 (k-fashion/refs)",
+   "widgets_values": [
+    "KF-ref-look01-side.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "KF-ref-look01-side.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 37,
+   "type": "LoadImage",
+   "pos": [
+    690,
+    590
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      40
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "title": "image_3 — 비녀·댕기 (k-fashion/refs, accessory 사본)",
+   "widgets_values": [
+    "KF-ref-look01-binyeo.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "KF-ref-look01-binyeo.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 36,
+   "type": "LoadImage",
+   "pos": [
+    1080,
+    590
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      41
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "image_4 — SET-E 벽 사선 (studio_result/SET-E/SET-E_E-02.png)",
+   "widgets_values": [
+    "SET-E_E-02.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "SET-E_E-02.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 25,
+   "type": "LoadVideo",
+   "pos": [
+    1570,
+    260
+   ],
+   "size": [
+    340,
+    470
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadVideo"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      39
+     ]
+    }
+   ],
+   "title": "video_1 — blockout KF-L1-H2-B-ProfileStand.mp4",
+   "widgets_values": [
+    "KF-L1-H2-B-ProfileStand.mp4",
+    "image"
+   ],
+   "widgets_values_named": {
+    "file": "KF-L1-H2-B-ProfileStand.mp4",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 24,
+   "type": "ByteDance2ReferenceNodeV2",
+   "pos": [
+    2050,
+    130
+   ],
+   "size": [
+    400,
+    576
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ByteDance2ReferenceNodeV2"
+   },
+   "inputs": [
+    {
+     "name": "model.reference_images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "model.reference_images.image_1",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 21
+    },
+    {
+     "name": "model.reference_images.image_2",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 33
+    },
+    {
+     "name": "model.reference_images.image_3",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 40
+    },
+    {
+     "name": "model.reference_images.image_4",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 41
+    },
+    {
+     "name": "model.reference_images.image_5",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "name": "model.reference_videos",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "model.reference_videos.video_1",
+     "shape": 7,
+     "type": "VIDEO",
+     "link": 39
+    },
+    {
+     "name": "model.reference_videos.video_2",
+     "shape": 7,
+     "type": "VIDEO",
+     "link": null
+    },
+    {
+     "name": "model.reference_audios",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "model.reference_audios.audio_1",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": null
+    },
+    {
+     "name": "model.reference_assets",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "model.reference_assets.asset_1",
+     "shape": 7,
+     "type": "STRING",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      19
+     ]
+    },
+    {
+     "name": "draft_task_id",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    "Seedance 2.5",
+    "## Subject\n\nReference definitions. Use these labels exactly in the prompt:\n\n- `image_1`: a close portrait of the woman. It is the only authority for her face, her skin, her make-up (fine winged eyeliner, soft coral-red lips) and the way two fine strands of black hair fall beside her face from a centre parting. Take nothing else from it: not its backdrop, not its hard side lighting, not its framing, not the direction she faces.\n- `image_2`: the same woman full length in side view, on a plain grey backdrop. It is the authority for her profile: the line of her forehead, nose and chin, the low chignon at the nape of her neck, the white collar band and the shoulder of the ivory jacket seen from the side. Take nothing else from it: not its studio lighting, not its framing.\n- `image_3`: a close view of the back of her head. It is the only authority for the hair ornament: the smooth low chignon, the slim black hairpin with a gold tip pushed through it horizontally, and the red silk ribbon with gold embroidered clouds that hangs from the chignon in two tails down the back of the white collar. Take nothing else from it.\n- `image_4`: the place and the light only. A tall, bright hall: a monumental backlit wall of translucent white onyx with soft grey-beige veining, divided into large panels by thin dark bronze frames and glowing evenly from behind; plain warm beige stone walls; a polished pale stone floor that mirrors the glowing wall. Bright, calm, warm-neutral light. It also fixes the scale: the wall is about four times her height, and the lowest horizontal bronze frame line runs at about the height of the top of her head. Ignore how it is framed.\n- `video_1`: a 5-second 3D grey-box blockout, a placeholder from the first frame to the last. Final authority for where she stands, which way she faces, the size and position of her head in the frame, the height, angle and distance of the view, the slant of the wall's lines, and the duration. The figure in it is only a plain block: it marks her place, her height and the direction of her body, nothing more. Her pose and her movements are NOT taken from it. Never copy the block figure, or the flat white wall and plain brown bars that stand in for the onyx wall and its bronze frames.\n\nThe composition of every frame comes from `video_1` alone. No frame reproduces the composition or the pose of `image_1`, `image_2`, `image_3` or `image_4`.\n\nA still, close profile portrait of a woman in an ivory hanbok-inspired jacket standing before a glowing onyx wall, her chignon, hairpin and red ribbon in full view; only her head moves, slightly.\n\n## Action\n\nKeep the framing of `video_1` exactly, through its final frame. One continuous take at natural speed, real time, not slow motion. The view stays where it is.\n\n1. She stands still in clean profile, facing the left of the frame, seen from her left-hand side: her face, her long neck, the low chignon with its black hairpin, the red ribbon falling down the back of the white collar, the top of her shoulder. Her head is on the right third of the frame, with open space in front of her face. Her eyes rest on a point far ahead of her.\n2. After a moment she turns her head a little towards us, slowly, no more than a few degrees, and her eyes slide round to find the lens: a sideways glance from a face that stays almost in profile. She never turns her face square to the lens. The fine strands of hair beside her face shift as she turns.\n3. She lets her gaze drift back to where she was looking and her head returns almost to profile. She is still moving, very slightly, at the last frame.\n\nOnly her head moves; her shoulders and body stay calm and still. She carries herself like a runway model: spine tall, chest open, shoulders back and down, neck long, chin level, her head balanced directly above her shoulders. Never stooped, never round-shouldered, never with the head pushed forward. She blinks once, slowly, and breathes. A faint draught sways the tails of the red ribbon and lifts a strand of hair. The hairpin stays level through the chignon. The ivory jacket, the white collar band and the hair ornament keep exactly the design of the references in every frame; the side we see is her true left side, as in `image_2`, never a mirrored copy.\n\nShe belongs to the room. The glowing wall is the light source: it wraps her from behind and from the side with a soft bright rim on her profile, the back of her neck and her shoulder, and the pale floor and the beige walls bounce a gentle fill back onto her face, so her face and the ivory cloth are clearly readable, a little darker than the wall, never a black silhouette and never lit by a frontal studio light.\n\n## Framing\n\nWidescreen 16:9. A fixed long-lens close-up from a little below her eye line, looking slightly up at her, placed at her side and a little in front of her, exactly as in `video_1`. Her face is large in the frame: from the collar to the top of her hair, which comes close to the top edge. She stays on the right third, facing into the open left side of the frame. Because the view looks along the wall at a slight angle, the bronze frame lines behind her slant gently instead of forming a flat grid. The view does not travel or zoom; it holds, with only the faint living drift shown in `video_1`. No cuts.\n\n## Look\n\nPhotoreal live-action fashion film at natural speed, not a render and not a composite. Natural skin with fine texture, each strand of the glossy black hair distinct, the silk of the red ribbon and its gold thread catching the light of the wall. Very shallow depth of field, as a long portrait lens gives: her eye, cheek and ear are sharp, the wall behind her is a soft glowing field of pale stone and blurred bronze lines. Warm-neutral, bright, calm; the red ribbon and her lips are the only strong colours. No text, no captions, no logos, no graphics, no other people, no film equipment of any kind anywhere in the picture.\n",
+    "720p",
+    "16:9",
+    5,
+    false,
+    "reference",
+    "mp4",
+    true,
+    false,
+    1407088843,
+    "randomize",
+    false
+   ],
+   "widgets_values_named": {
+    "model": "Seedance 2.5",
+    "model.prompt": "## Subject\n\nReference definitions. Use these labels exactly in the prompt:\n\n- `image_1`: a close portrait of the woman. It is the only authority for her face, her skin, her make-up (fine winged eyeliner, soft coral-red lips) and the way two fine strands of black hair fall beside her face from a centre parting. Take nothing else from it: not its backdrop, not its hard side lighting, not its framing, not the direction she faces.\n- `image_2`: the same woman full length in side view, on a plain grey backdrop. It is the authority for her profile: the line of her forehead, nose and chin, the low chignon at the nape of her neck, the white collar band and the shoulder of the ivory jacket seen from the side. Take nothing else from it: not its studio lighting, not its framing.\n- `image_3`: a close view of the back of her head. It is the only authority for the hair ornament: the smooth low chignon, the slim black hairpin with a gold tip pushed through it horizontally, and the red silk ribbon with gold embroidered clouds that hangs from the chignon in two tails down the back of the white collar. Take nothing else from it.\n- `image_4`: the place and the light only. A tall, bright hall: a monumental backlit wall of translucent white onyx with soft grey-beige veining, divided into large panels by thin dark bronze frames and glowing evenly from behind; plain warm beige stone walls; a polished pale stone floor that mirrors the glowing wall. Bright, calm, warm-neutral light. It also fixes the scale: the wall is about four times her height, and the lowest horizontal bronze frame line runs at about the height of the top of her head. Ignore how it is framed.\n- `video_1`: a 5-second 3D grey-box blockout, a placeholder from the first frame to the last. Final authority for where she stands, which way she faces, the size and position of her head in the frame, the height, angle and distance of the view, the slant of the wall's lines, and the duration. The figure in it is only a plain block: it marks her place, her height and the direction of her body, nothing more. Her pose and her movements are NOT taken from it. Never copy the block figure, or the flat white wall and plain brown bars that stand in for the onyx wall and its bronze frames.\n\nThe composition of every frame comes from `video_1` alone. No frame reproduces the composition or the pose of `image_1`, `image_2`, `image_3` or `image_4`.\n\nA still, close profile portrait of a woman in an ivory hanbok-inspired jacket standing before a glowing onyx wall, her chignon, hairpin and red ribbon in full view; only her head moves, slightly.\n\n## Action\n\nKeep the framing of `video_1` exactly, through its final frame. One continuous take at natural speed, real time, not slow motion. The view stays where it is.\n\n1. She stands still in clean profile, facing the left of the frame, seen from her left-hand side: her face, her long neck, the low chignon with its black hairpin, the red ribbon falling down the back of the white collar, the top of her shoulder. Her head is on the right third of the frame, with open space in front of her face. Her eyes rest on a point far ahead of her.\n2. After a moment she turns her head a little towards us, slowly, no more than a few degrees, and her eyes slide round to find the lens: a sideways glance from a face that stays almost in profile. She never turns her face square to the lens. The fine strands of hair beside her face shift as she turns.\n3. She lets her gaze drift back to where she was looking and her head returns almost to profile. She is still moving, very slightly, at the last frame.\n\nOnly her head moves; her shoulders and body stay calm and still. She carries herself like a runway model: spine tall, chest open, shoulders back and down, neck long, chin level, her head balanced directly above her shoulders. Never stooped, never round-shouldered, never with the head pushed forward. She blinks once, slowly, and breathes. A faint draught sways the tails of the red ribbon and lifts a strand of hair. The hairpin stays level through the chignon. The ivory jacket, the white collar band and the hair ornament keep exactly the design of the references in every frame; the side we see is her true left side, as in `image_2`, never a mirrored copy.\n\nShe belongs to the room. The glowing wall is the light source: it wraps her from behind and from the side with a soft bright rim on her profile, the back of her neck and her shoulder, and the pale floor and the beige walls bounce a gentle fill back onto her face, so her face and the ivory cloth are clearly readable, a little darker than the wall, never a black silhouette and never lit by a frontal studio light.\n\n## Framing\n\nWidescreen 16:9. A fixed long-lens close-up from a little below her eye line, looking slightly up at her, placed at her side and a little in front of her, exactly as in `video_1`. Her face is large in the frame: from the collar to the top of her hair, which comes close to the top edge. She stays on the right third, facing into the open left side of the frame. Because the view looks along the wall at a slight angle, the bronze frame lines behind her slant gently instead of forming a flat grid. The view does not travel or zoom; it holds, with only the faint living drift shown in `video_1`. No cuts.\n\n## Look\n\nPhotoreal live-action fashion film at natural speed, not a render and not a composite. Natural skin with fine texture, each strand of the glossy black hair distinct, the silk of the red ribbon and its gold thread catching the light of the wall. Very shallow depth of field, as a long portrait lens gives: her eye, cheek and ear are sharp, the wall behind her is a soft glowing field of pale stone and blurred bronze lines. Warm-neutral, bright, calm; the red ribbon and her lips are the only strong colours. No text, no captions, no logos, no graphics, no other people, no film equipment of any kind anywhere in the picture.\n",
+    "model.resolution": "720p",
+    "model.ratio": "16:9",
+    "model.duration": 5,
+    "model.generate_audio": false,
+    "model.task_type": "reference",
+    "model.output_format": "mp4",
+    "model.auto_downscale": true,
+    "model.auto_upscale": false,
+    "seed": 1407088843,
+    "control_after_generate": "randomize",
+    "watermark": false
+   },
+   "color": "#432",
+   "bgcolor": "#653",
+   "title": "Seedance 2.5 Reference (Blockout to Video) — Seedance2.5_blockout_KF-L1-H2-profile-stand"
+  },
+  {
+   "id": 16,
+   "type": "SaveVideo",
+   "pos": [
+    2570,
+    130
+   ],
+   "size": [
+    600,
+    106
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "properties": {},
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 19
+    }
+   ],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    "video/Seedance2.5_blockout_KF-L1-H2-profile-stand",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "video/Seedance2.5_blockout_KF-L1-H2-profile-stand",
+    "format": "auto",
+    "format.codec": "auto",
+    "codec": "auto"
+   }
+  }
+ ],
+ "links": [
+  [
+   21,
+   26,
+   0,
+   24,
+   1,
+   "IMAGE"
+  ],
+  [
+   39,
+   25,
+   0,
+   24,
+   7,
+   "VIDEO"
+  ],
+  [
+   33,
+   32,
+   0,
+   24,
+   2,
+   "IMAGE"
+  ],
+  [
+   40,
+   37,
+   0,
+   24,
+   3,
+   "IMAGE"
+  ],
+  [
+   41,
+   36,
+   0,
+   24,
+   4,
+   "IMAGE"
+  ],
+  [
+   19,
+   24,
+   0,
+   16,
+   0,
+   "VIDEO"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "Reference Images",
+   "bounding": [
+    640,
+    0,
+    830,
+    1018
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "Reference Video",
+   "bounding": [
+    1500,
+    0,
+    450,
+    1018
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "Seedance 2.5",
+   "bounding": [
+    1980,
+    0,
+    510,
+    1018
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.6059638794969204,
+   "offset": [
+    406.8542292540617,
+    401.5033106479963
+   ]
+  },
+  "frontendVersion": "1.62.2",
+  "VHS_KeepIntermediate": true,
+  "VHS_MetadataImage": true,
+  "VHS_latentpreview": false,
+  "VHS_latentpreviewrate": 0
+ },
+ "version": 0.4
+}

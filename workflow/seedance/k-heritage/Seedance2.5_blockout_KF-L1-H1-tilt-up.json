@@ -1,0 +1,517 @@
+{
+ "id": "691b0f14-64df-4a9f-b3f5-411c37b942d7",
+ "revision": 0,
+ "last_node_id": 99,
+ "last_link_id": 41,
+ "nodes": [
+  {
+   "id": 99,
+   "type": "MarkdownNote",
+   "pos": [
+    0,
+    20
+   ],
+   "size": [
+    560,
+    660
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {},
+   "inputs": [],
+   "outputs": [],
+   "title": "How to use this template",
+   "widgets_values": [
+    "# K-Fashion KF-L1-H1 스탠딩 틸트 업\n\nSeedance 2.5 Blockout to Video (automotive B3 워크플로 기반).\n\n실행 전 확인:\n- 각 Load Image 노드에서 제목에 적힌 파일을 직접 선택 (Comfy Cloud에 업로드)\n- Load Video = `KF-L1-H1-B-TiltUp.mp4`\n- 720p, 16:9, 5초, 오디오 off. 저렴한 시안은 모델을 Seedance 2.5 Draft / 480p로 바꿔 실행\n- image_3(세트)은 장소·빛 참조용이라 9:16 세트 이미지를 그대로 써도 된다"
+   ],
+   "widgets_values_named": {
+    "text": "# K-Fashion KF-L1-H1 스탠딩 틸트 업\n\nSeedance 2.5 Blockout to Video (automotive B3 워크플로 기반).\n\n실행 전 확인:\n- 각 Load Image 노드에서 제목에 적힌 파일을 직접 선택 (Comfy Cloud에 업로드)\n- Load Video = `KF-L1-H1-B-TiltUp.mp4`\n- 720p, 16:9, 5초, 오디오 off. 저렴한 시안은 모델을 Seedance 2.5 Draft / 480p로 바꿔 실행\n- image_3(세트)은 장소·빛 참조용이라 9:16 세트 이미지를 그대로 써도 된다"
+   },
+   "color": "#222",
+   "bgcolor": "#000"
+  },
+  {
+   "id": 26,
+   "type": "LoadImage",
+   "pos": [
+    690,
+    130
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      21
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "image_1 — look-01/outfit_01.png (의상 정면)",
+   "widgets_values": [
+    "outfit_01.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "outfit_01.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 32,
+   "type": "LoadImage",
+   "pos": [
+    1080,
+    120
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      33
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "image_2 — look-01/model.png (얼굴)",
+   "widgets_values": [
+    "model.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "model.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 37,
+   "type": "LoadImage",
+   "pos": [
+    690,
+    590
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      40
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "title": "image_3 — SET-C 세트 (studio_result/SET-C/SET-C_C-01.png)",
+   "widgets_values": [
+    "SET-C_C-01.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "SET-C_C-01.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 36,
+   "type": "LoadImage",
+   "pos": [
+    1080,
+    590
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 4,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": []
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "image_4 (not used)",
+   "widgets_values": [
+    "subway_eyeless_woman.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "subway_eyeless_woman.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 25,
+   "type": "LoadVideo",
+   "pos": [
+    1570,
+    260
+   ],
+   "size": [
+    340,
+    470
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadVideo"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      39
+     ]
+    }
+   ],
+   "title": "video_1 — blockout KF-L1-H1-B-TiltUp.mp4",
+   "widgets_values": [
+    "KF-L1-H1-B-TiltUp.mp4",
+    "image"
+   ],
+   "widgets_values_named": {
+    "file": "KF-L1-H1-B-TiltUp.mp4",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 24,
+   "type": "ByteDance2ReferenceNodeV2",
+   "pos": [
+    2050,
+    130
+   ],
+   "size": [
+    400,
+    576
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ByteDance2ReferenceNodeV2"
+   },
+   "inputs": [
+    {
+     "name": "model.reference_images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "model.reference_images.image_1",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 21
+    },
+    {
+     "name": "model.reference_images.image_2",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 33
+    },
+    {
+     "name": "model.reference_images.image_3",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 40
+    },
+    {
+     "name": "model.reference_images.image_4",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "name": "model.reference_images.image_5",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "name": "model.reference_videos",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "model.reference_videos.video_1",
+     "shape": 7,
+     "type": "VIDEO",
+     "link": 39
+    },
+    {
+     "name": "model.reference_videos.video_2",
+     "shape": 7,
+     "type": "VIDEO",
+     "link": null
+    },
+    {
+     "name": "model.reference_audios",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "model.reference_audios.audio_1",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": null
+    },
+    {
+     "name": "model.reference_assets",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "model.reference_assets.asset_1",
+     "shape": 7,
+     "type": "STRING",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      19
+     ]
+    },
+    {
+     "name": "draft_task_id",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    "Seedance 2.5",
+    "## Subject\n\nReference definitions. Use these labels exactly in the prompt:\n\n- `image_1`: a full-length studio photograph of the model in the complete outfit, front view, on a plain grey backdrop. It is the only authority for the outfit and the body: the ivory cropped jeogori-style jacket with structured shoulders, wide straight sleeves and a white collar band, the black ribbon bow with its long tail on the chest, the high-waisted black satin wrap skirt with its asymmetric hem and pleated panel, the black pointed leather ankle boots with a slim heel, all kept exactly as shown, on the same sides as shown. Never mirror the outfit. Take nothing else from it: not the grey backdrop, not its floor, not its lighting, not its framing.\n- `image_2`: a close portrait of the same woman. It is the only authority for her face, her make-up and her hair: black hair parted in the centre and drawn into a low chignon held by a black hairpin with a gold tip, a red ribbon with gold pattern hanging behind. Take nothing else from it.\n- `image_3`: the place and the light only. A white plaster wall with a Korean tiled gate roof over a wooden double door, a stone base course, a pale stone walkway in front of it and a strip of still water. Hard clear daylight with a crisp shadow under the roof. Ignore how it is framed.\n- `video_1`: a 5-second 3D grey-box blockout, a placeholder from the first frame to the last. Final authority for where she stands in front of the gate, her size and position in frame at every moment, the height, distance and upward tilt of the view at every moment, her small standing movements, and the duration. Everything visible in it is a stand-in: never copy the faceless grey mannequin, the plain cone that stands in for the skirt, or the flat boxes that stand in for the wall, the door, the gate roof and the paving.\n\nThe composition of every frame comes from `video_1` alone. No frame reproduces the composition or the pose of `image_1`, `image_2` or `image_3`.\n\nA woman in a modern hanbok-inspired outfit stands still in front of a tiled gate in a white wall while the view rises slowly from her boots to her face.\n\n## Action\n\nFollow `video_1` beat for beat, through its final frame. One continuous slow-motion take. Do not let the motion settle or freeze before the end.\n\n1. The view starts low and a few steps in front of her: the black boots on the pale paving, the asymmetric hem of the satin skirt, the foot of the wooden door behind.\n2. The view rises steadily and tilts up with her body: the fall of the satin skirt and its pleated panel, the waist, the black ribbon bow on the ivory jacket, the collar. At the same time it moves slowly closer.\n3. It arrives on her face, framed from the hips up, the tiled gate roof above and behind her. She is already looking straight into the lens. The view keeps creeping closer until the last frame.\n\nShe stands with the calm, held posture of a fashion model: weight on both feet, arms relaxed at her sides, hands open and still, never touching the clothes. She moves only as much as the figure in `video_1`: slow breathing, a barely visible shift of weight. She blinks once, slowly. A light breeze moves the tail of the ribbon bow and the hem of the skirt a little; the satin catches the daylight as it moves. The outfit keeps exactly the design of `image_1` in every frame: the bow stays a tied bow, the skirt keeps its asymmetric hem, the boots keep their shape.\n\n## Framing\n\nWidescreen 16:9. The view begins about half a metre above the ground and about three metres in front of her, and ends at her eye level a little over two metres away, exactly as in `video_1`. It rises and tilts in one smooth move that slows near the top but never fully stops. It is almost perfectly steady, with only the faint living drift shown in `video_1`, never locked off like a render. No cuts, no zoom, no orbit.\n\n## Look\n\nPhotoreal live-action fashion film, shot in slow motion, not a render. Hard clear daylight as in `image_3`: a crisp roof shadow on the white wall, her own shadow on the paving, soft sheen on the black satin, fine texture in the ivory cloth. Natural skin. Shallow but realistic depth of field: she is sharp, the gate slightly soft. No text, no captions, no logos, no graphics, no other people, no film equipment of any kind anywhere in the picture.\n",
+    "720p",
+    "16:9",
+    5,
+    false,
+    "reference",
+    "mp4",
+    true,
+    false,
+    1407088843,
+    "randomize",
+    false
+   ],
+   "widgets_values_named": {
+    "model": "Seedance 2.5",
+    "model.prompt": "## Subject\n\nReference definitions. Use these labels exactly in the prompt:\n\n- `image_1`: a full-length studio photograph of the model in the complete outfit, front view, on a plain grey backdrop. It is the only authority for the outfit and the body: the ivory cropped jeogori-style jacket with structured shoulders, wide straight sleeves and a white collar band, the black ribbon bow with its long tail on the chest, the high-waisted black satin wrap skirt with its asymmetric hem and pleated panel, the black pointed leather ankle boots with a slim heel, all kept exactly as shown, on the same sides as shown. Never mirror the outfit. Take nothing else from it: not the grey backdrop, not its floor, not its lighting, not its framing.\n- `image_2`: a close portrait of the same woman. It is the only authority for her face, her make-up and her hair: black hair parted in the centre and drawn into a low chignon held by a black hairpin with a gold tip, a red ribbon with gold pattern hanging behind. Take nothing else from it.\n- `image_3`: the place and the light only. A white plaster wall with a Korean tiled gate roof over a wooden double door, a stone base course, a pale stone walkway in front of it and a strip of still water. Hard clear daylight with a crisp shadow under the roof. Ignore how it is framed.\n- `video_1`: a 5-second 3D grey-box blockout, a placeholder from the first frame to the last. Final authority for where she stands in front of the gate, her size and position in frame at every moment, the height, distance and upward tilt of the view at every moment, her small standing movements, and the duration. Everything visible in it is a stand-in: never copy the faceless grey mannequin, the plain cone that stands in for the skirt, or the flat boxes that stand in for the wall, the door, the gate roof and the paving.\n\nThe composition of every frame comes from `video_1` alone. No frame reproduces the composition or the pose of `image_1`, `image_2` or `image_3`.\n\nA woman in a modern hanbok-inspired outfit stands still in front of a tiled gate in a white wall while the view rises slowly from her boots to her face.\n\n## Action\n\nFollow `video_1` beat for beat, through its final frame. One continuous slow-motion take. Do not let the motion settle or freeze before the end.\n\n1. The view starts low and a few steps in front of her: the black boots on the pale paving, the asymmetric hem of the satin skirt, the foot of the wooden door behind.\n2. The view rises steadily and tilts up with her body: the fall of the satin skirt and its pleated panel, the waist, the black ribbon bow on the ivory jacket, the collar. At the same time it moves slowly closer.\n3. It arrives on her face, framed from the hips up, the tiled gate roof above and behind her. She is already looking straight into the lens. The view keeps creeping closer until the last frame.\n\nShe stands with the calm, held posture of a fashion model: weight on both feet, arms relaxed at her sides, hands open and still, never touching the clothes. She moves only as much as the figure in `video_1`: slow breathing, a barely visible shift of weight. She blinks once, slowly. A light breeze moves the tail of the ribbon bow and the hem of the skirt a little; the satin catches the daylight as it moves. The outfit keeps exactly the design of `image_1` in every frame: the bow stays a tied bow, the skirt keeps its asymmetric hem, the boots keep their shape.\n\n## Framing\n\nWidescreen 16:9. The view begins about half a metre above the ground and about three metres in front of her, and ends at her eye level a little over two metres away, exactly as in `video_1`. It rises and tilts in one smooth move that slows near the top but never fully stops. It is almost perfectly steady, with only the faint living drift shown in `video_1`, never locked off like a render. No cuts, no zoom, no orbit.\n\n## Look\n\nPhotoreal live-action fashion film, shot in slow motion, not a render. Hard clear daylight as in `image_3`: a crisp roof shadow on the white wall, her own shadow on the paving, soft sheen on the black satin, fine texture in the ivory cloth. Natural skin. Shallow but realistic depth of field: she is sharp, the gate slightly soft. No text, no captions, no logos, no graphics, no other people, no film equipment of any kind anywhere in the picture.\n",
+    "model.resolution": "720p",
+    "model.ratio": "16:9",
+    "model.duration": 5,
+    "model.generate_audio": false,
+    "model.task_type": "reference",
+    "model.output_format": "mp4",
+    "model.auto_downscale": true,
+    "model.auto_upscale": false,
+    "seed": 1407088843,
+    "control_after_generate": "randomize",
+    "watermark": false
+   },
+   "color": "#432",
+   "bgcolor": "#653",
+   "title": "Seedance 2.5 Reference (Blockout to Video) — Seedance2.5_blockout_KF-L1-H1-tilt-up"
+  },
+  {
+   "id": 16,
+   "type": "SaveVideo",
+   "pos": [
+    2570,
+    130
+   ],
+   "size": [
+    600,
+    106
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "properties": {},
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 19
+    }
+   ],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    "video/Seedance2.5_blockout_KF-L1-H1-tilt-up",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "video/Seedance2.5_blockout_KF-L1-H1-tilt-up",
+    "format": "auto",
+    "format.codec": "auto",
+    "codec": "auto"
+   }
+  }
+ ],
+ "links": [
+  [
+   21,
+   26,
+   0,
+   24,
+   1,
+   "IMAGE"
+  ],
+  [
+   39,
+   25,
+   0,
+   24,
+   7,
+   "VIDEO"
+  ],
+  [
+   33,
+   32,
+   0,
+   24,
+   2,
+   "IMAGE"
+  ],
+  [
+   40,
+   37,
+   0,
+   24,
+   3,
+   "IMAGE"
+  ],
+  [
+   19,
+   24,
+   0,
+   16,
+   0,
+   "VIDEO"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "Reference Images",
+   "bounding": [
+    640,
+    0,
+    830,
+    1018
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "Reference Video",
+   "bounding": [
+    1500,
+    0,
+    450,
+    1018
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "Seedance 2.5",
+   "bounding": [
+    1980,
+    0,
+    510,
+    1018
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.6059638794969204,
+   "offset": [
+    406.8542292540617,
+    401.5033106479963
+   ]
+  },
+  "frontendVersion": "1.62.2",
+  "VHS_KeepIntermediate": true,
+  "VHS_MetadataImage": true,
+  "VHS_latentpreview": false,
+  "VHS_latentpreviewrate": 0
+ },
+ "version": 0.4
+}

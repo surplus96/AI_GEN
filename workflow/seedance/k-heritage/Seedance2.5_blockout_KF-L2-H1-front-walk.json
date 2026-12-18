@@ -1,0 +1,517 @@
+{
+ "id": "691b0f14-64df-4a9f-b3f5-411c37b942d7",
+ "revision": 0,
+ "last_node_id": 99,
+ "last_link_id": 41,
+ "nodes": [
+  {
+   "id": 99,
+   "type": "MarkdownNote",
+   "pos": [
+    0,
+    20
+   ],
+   "size": [
+    560,
+    660
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {},
+   "inputs": [],
+   "outputs": [],
+   "title": "How to use this template",
+   "widgets_values": [
+    "# K-Fashion KF-L2-H1 정면 워킹\n\nSeedance 2.5 Blockout to Video (automotive B3 워크플로 기반).\n\n실행 전 확인:\n- 각 Load Image 노드에서 제목에 적힌 파일을 직접 선택 (Comfy Cloud에 업로드)\n- Load Video = `KF-L2-H1-B-FrontWalk.mp4`\n- 720p, 16:9, 5초, 오디오 off. 저렴한 시안은 모델을 Seedance 2.5 Draft / 480p로 바꿔 실행\n- image_3(세트)은 장소·빛 참조용이라 9:16 세트 이미지를 그대로 써도 된다"
+   ],
+   "widgets_values_named": {
+    "text": "# K-Fashion KF-L2-H1 정면 워킹\n\nSeedance 2.5 Blockout to Video (automotive B3 워크플로 기반).\n\n실행 전 확인:\n- 각 Load Image 노드에서 제목에 적힌 파일을 직접 선택 (Comfy Cloud에 업로드)\n- Load Video = `KF-L2-H1-B-FrontWalk.mp4`\n- 720p, 16:9, 5초, 오디오 off. 저렴한 시안은 모델을 Seedance 2.5 Draft / 480p로 바꿔 실행\n- image_3(세트)은 장소·빛 참조용이라 9:16 세트 이미지를 그대로 써도 된다"
+   },
+   "color": "#222",
+   "bgcolor": "#000"
+  },
+  {
+   "id": 26,
+   "type": "LoadImage",
+   "pos": [
+    690,
+    130
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      21
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "image_1 — look-02/outfit_04.png (정면 워킹, 코트 열림)",
+   "widgets_values": [
+    "outfit_04.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "outfit_04.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 32,
+   "type": "LoadImage",
+   "pos": [
+    1080,
+    120
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      33
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "image_2 — look-02/model .png (얼굴)",
+   "widgets_values": [
+    "model .png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "model .png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 37,
+   "type": "LoadImage",
+   "pos": [
+    690,
+    590
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      40
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "title": "image_3 — SET-D 세트 정면 (studio_result/SET-D/SET-D_D-02.png)",
+   "widgets_values": [
+    "SET-D_D-02.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "SET-D_D-02.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 36,
+   "type": "LoadImage",
+   "pos": [
+    1080,
+    590
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 4,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": []
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "image_4 (not used)",
+   "widgets_values": [
+    "subway_eyeless_woman.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "subway_eyeless_woman.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 25,
+   "type": "LoadVideo",
+   "pos": [
+    1570,
+    260
+   ],
+   "size": [
+    340,
+    470
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadVideo"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      39
+     ]
+    }
+   ],
+   "title": "video_1 — blockout KF-L2-H1-B-FrontWalk.mp4",
+   "widgets_values": [
+    "KF-L2-H1-B-FrontWalk.mp4",
+    "image"
+   ],
+   "widgets_values_named": {
+    "file": "KF-L2-H1-B-FrontWalk.mp4",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 24,
+   "type": "ByteDance2ReferenceNodeV2",
+   "pos": [
+    2050,
+    130
+   ],
+   "size": [
+    400,
+    576
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ByteDance2ReferenceNodeV2"
+   },
+   "inputs": [
+    {
+     "name": "model.reference_images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "model.reference_images.image_1",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 21
+    },
+    {
+     "name": "model.reference_images.image_2",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 33
+    },
+    {
+     "name": "model.reference_images.image_3",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 40
+    },
+    {
+     "name": "model.reference_images.image_4",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "name": "model.reference_images.image_5",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "name": "model.reference_videos",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "model.reference_videos.video_1",
+     "shape": 7,
+     "type": "VIDEO",
+     "link": 39
+    },
+    {
+     "name": "model.reference_videos.video_2",
+     "shape": 7,
+     "type": "VIDEO",
+     "link": null
+    },
+    {
+     "name": "model.reference_audios",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "model.reference_audios.audio_1",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": null
+    },
+    {
+     "name": "model.reference_assets",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "model.reference_assets.asset_1",
+     "shape": 7,
+     "type": "STRING",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      19
+     ]
+    },
+    {
+     "name": "draft_task_id",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    "Seedance 2.5",
+    "## Subject\n\nReference definitions. Use these labels exactly in the prompt:\n\n- `image_1`: a full-length studio photograph of the model walking in the complete outfit, front view, on a plain grey backdrop. It is the only authority for the outfit and the body: the long deep-red quilted coat with fine vertical stitch lines, its white collar band, its black lining and the red tie cords at the chest, worn open; the black cropped top and the black high-waisted wide trousers; the black pointed heeled boots; the gold ring-shaped drop earrings. All kept exactly as shown, on the same sides as shown. Never mirror the outfit. Take nothing else from it: not the grey backdrop, not its floor, not its lighting, not its framing.\n- `image_2`: a close portrait of the same woman. It is the only authority for her face, her skin and her very short cropped dark hair, and for the exact shape of the gold earring. Take nothing else from it.\n- `image_3`: the place and the light only. A minimalist museum courtyard enclosed by tall glass walls and pale plaster walls, a shallow black reflecting pool, a narrow pale stone path across the water, and a small Korean timber pavilion with a dark tiled roof on a low stone plinth. Soft overcast daylight. Ignore how it is framed.\n- `video_1`: a 5-second 3D grey-box blockout, a placeholder from the first frame to the last. Final authority for her path along the stone path, the rhythm and timing of every step, her size and position in frame at every moment, the position and retreat of the view, how far the coat opens and swings, and the duration. Everything visible in it is a stand-in: never copy the faceless grey mannequin, the plain red shell that stands in for the coat, or the flat boxes that stand in for the pavilion, the walls, the path and the water.\n\nThe composition of every frame comes from `video_1` alone. No frame reproduces the composition or the background of `image_1`, `image_2` or `image_3`.\n\nA woman in a long red quilted coat walks towards us along a pale stone path across a black reflecting pool, a small timber pavilion behind her.\n\n## Action\n\nFollow `video_1` beat for beat, through its final frame. One continuous slow-motion take. Do not add, remove or retime steps, and do not let the motion settle or freeze before the end.\n\n1. She is already walking towards us on the stone path, seen full length, the pavilion directly behind her, the black water on both sides.\n2. She keeps the same even, unhurried runway walk: one foot placed almost in front of the other, hips level, shoulders quiet, head steady, eyes on the lens, arms swinging a little. Every footfall lands at the moment shown in `video_1`.\n3. She gains on us slowly. By the last frame she is framed from above the knees, still walking, still coming closer.\n\nThe coat is the subject of the shot. It is open and heavy: with each step the front edges swing apart and fall back, showing the black lining; the long hem trails a little behind the legs and catches up, as the red shell does in `video_1`. The quilted stitch lines stay fine, straight and unbroken. The wide black trousers move with the stride. The earrings swing slightly. Her hands stay relaxed and never touch the coat. The outfit keeps exactly the design of `image_1` in every frame.\n\n## Framing\n\nWidescreen 16:9. The view is on the same path, at chest height, facing her, and travels backwards along the path more slowly than she walks, exactly as in `video_1`, so she grows from full length to above the knees. She stays centred. It glides backwards at walking pace, level and steady, with only the faint living drift shown in `video_1`. No cuts, no zoom, no turn.\n\n## Look\n\nPhotoreal live-action fashion film, shot in slow motion, not a render. Soft overcast daylight as in `image_3`: no hard shadows, the black water mirror-still with her reflection and the pavilion's reflection in it, the deep red of the coat as the only strong colour against grey glass, pale plaster, black water and warm timber. Natural skin. She is sharp; the pavilion slightly soft. No text, no captions, no logos, no graphics, no other people, no film equipment of any kind anywhere in the picture.\n",
+    "720p",
+    "16:9",
+    5,
+    false,
+    "reference",
+    "mp4",
+    true,
+    false,
+    1407088843,
+    "randomize",
+    false
+   ],
+   "widgets_values_named": {
+    "model": "Seedance 2.5",
+    "model.prompt": "## Subject\n\nReference definitions. Use these labels exactly in the prompt:\n\n- `image_1`: a full-length studio photograph of the model walking in the complete outfit, front view, on a plain grey backdrop. It is the only authority for the outfit and the body: the long deep-red quilted coat with fine vertical stitch lines, its white collar band, its black lining and the red tie cords at the chest, worn open; the black cropped top and the black high-waisted wide trousers; the black pointed heeled boots; the gold ring-shaped drop earrings. All kept exactly as shown, on the same sides as shown. Never mirror the outfit. Take nothing else from it: not the grey backdrop, not its floor, not its lighting, not its framing.\n- `image_2`: a close portrait of the same woman. It is the only authority for her face, her skin and her very short cropped dark hair, and for the exact shape of the gold earring. Take nothing else from it.\n- `image_3`: the place and the light only. A minimalist museum courtyard enclosed by tall glass walls and pale plaster walls, a shallow black reflecting pool, a narrow pale stone path across the water, and a small Korean timber pavilion with a dark tiled roof on a low stone plinth. Soft overcast daylight. Ignore how it is framed.\n- `video_1`: a 5-second 3D grey-box blockout, a placeholder from the first frame to the last. Final authority for her path along the stone path, the rhythm and timing of every step, her size and position in frame at every moment, the position and retreat of the view, how far the coat opens and swings, and the duration. Everything visible in it is a stand-in: never copy the faceless grey mannequin, the plain red shell that stands in for the coat, or the flat boxes that stand in for the pavilion, the walls, the path and the water.\n\nThe composition of every frame comes from `video_1` alone. No frame reproduces the composition or the background of `image_1`, `image_2` or `image_3`.\n\nA woman in a long red quilted coat walks towards us along a pale stone path across a black reflecting pool, a small timber pavilion behind her.\n\n## Action\n\nFollow `video_1` beat for beat, through its final frame. One continuous slow-motion take. Do not add, remove or retime steps, and do not let the motion settle or freeze before the end.\n\n1. She is already walking towards us on the stone path, seen full length, the pavilion directly behind her, the black water on both sides.\n2. She keeps the same even, unhurried runway walk: one foot placed almost in front of the other, hips level, shoulders quiet, head steady, eyes on the lens, arms swinging a little. Every footfall lands at the moment shown in `video_1`.\n3. She gains on us slowly. By the last frame she is framed from above the knees, still walking, still coming closer.\n\nThe coat is the subject of the shot. It is open and heavy: with each step the front edges swing apart and fall back, showing the black lining; the long hem trails a little behind the legs and catches up, as the red shell does in `video_1`. The quilted stitch lines stay fine, straight and unbroken. The wide black trousers move with the stride. The earrings swing slightly. Her hands stay relaxed and never touch the coat. The outfit keeps exactly the design of `image_1` in every frame.\n\n## Framing\n\nWidescreen 16:9. The view is on the same path, at chest height, facing her, and travels backwards along the path more slowly than she walks, exactly as in `video_1`, so she grows from full length to above the knees. She stays centred. It glides backwards at walking pace, level and steady, with only the faint living drift shown in `video_1`. No cuts, no zoom, no turn.\n\n## Look\n\nPhotoreal live-action fashion film, shot in slow motion, not a render. Soft overcast daylight as in `image_3`: no hard shadows, the black water mirror-still with her reflection and the pavilion's reflection in it, the deep red of the coat as the only strong colour against grey glass, pale plaster, black water and warm timber. Natural skin. She is sharp; the pavilion slightly soft. No text, no captions, no logos, no graphics, no other people, no film equipment of any kind anywhere in the picture.\n",
+    "model.resolution": "720p",
+    "model.ratio": "16:9",
+    "model.duration": 5,
+    "model.generate_audio": false,
+    "model.task_type": "reference",
+    "model.output_format": "mp4",
+    "model.auto_downscale": true,
+    "model.auto_upscale": false,
+    "seed": 1407088843,
+    "control_after_generate": "randomize",
+    "watermark": false
+   },
+   "color": "#432",
+   "bgcolor": "#653",
+   "title": "Seedance 2.5 Reference (Blockout to Video) — Seedance2.5_blockout_KF-L2-H1-front-walk"
+  },
+  {
+   "id": 16,
+   "type": "SaveVideo",
+   "pos": [
+    2570,
+    130
+   ],
+   "size": [
+    600,
+    106
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "properties": {},
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 19
+    }
+   ],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    "video/Seedance2.5_blockout_KF-L2-H1-front-walk",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "video/Seedance2.5_blockout_KF-L2-H1-front-walk",
+    "format": "auto",
+    "format.codec": "auto",
+    "codec": "auto"
+   }
+  }
+ ],
+ "links": [
+  [
+   21,
+   26,
+   0,
+   24,
+   1,
+   "IMAGE"
+  ],
+  [
+   39,
+   25,
+   0,
+   24,
+   7,
+   "VIDEO"
+  ],
+  [
+   33,
+   32,
+   0,
+   24,
+   2,
+   "IMAGE"
+  ],
+  [
+   40,
+   37,
+   0,
+   24,
+   3,
+   "IMAGE"
+  ],
+  [
+   19,
+   24,
+   0,
+   16,
+   0,
+   "VIDEO"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "Reference Images",
+   "bounding": [
+    640,
+    0,
+    830,
+    1018
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "Reference Video",
+   "bounding": [
+    1500,
+    0,
+    450,
+    1018
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "Seedance 2.5",
+   "bounding": [
+    1980,
+    0,
+    510,
+    1018
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.6059638794969204,
+   "offset": [
+    406.8542292540617,
+    401.5033106479963
+   ]
+  },
+  "frontendVersion": "1.62.2",
+  "VHS_KeepIntermediate": true,
+  "VHS_MetadataImage": true,
+  "VHS_latentpreview": false,
+  "VHS_latentpreviewrate": 0
+ },
+ "version": 0.4
+}

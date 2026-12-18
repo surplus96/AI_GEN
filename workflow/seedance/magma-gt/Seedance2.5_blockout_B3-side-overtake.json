@@ -1,0 +1,526 @@
+{
+ "id": "691b0f14-64df-4a9f-b3f5-411c37b942d7",
+ "revision": 0,
+ "last_node_id": 99,
+ "last_link_id": 41,
+ "nodes": [
+  {
+   "id": 99,
+   "type": "MarkdownNote",
+   "pos": [
+    0,
+    20
+   ],
+   "size": [
+    560,
+    660
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {},
+   "inputs": [],
+   "outputs": [],
+   "title": "How to use this template",
+   "widgets_values": [
+    "# Seedance 2.5: Blockout to Video\n\n## Input Assets\n- [subway_blockout.mp4](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/subway_blockout.mp4)\n- [subway_pov_woman.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/subway_pov_woman.png)\n- [subway_interior.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/subway_interior.png)\n- [subway_passengers.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/subway_passengers.png)\n- [subway_eyeless_woman.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/subway_eyeless_woman.png)\n\n## What it does\nA grey-box 3D blockout drives the camera, blocking and timing. Reference images define\nwho and what is in the shot. Seedance 2.5 renders the finished 21-second clip with sound.\n\n## The technique\n- `video_1` is the authority for camera path, shot order and pacing. Say so in the prompt\n  and never restate the timing yourself.\n- Give every reference image a named role in the first lines of the prompt: wardrobe,\n  environment, character. Unnamed references get merged or ignored.\n- Rule out what would fight the blockout (extra shots, extra appearances) inside the\n  prompt instead of leaving it to chance.\n- Quote dialogue word for word, and ask for language and voice in a separate line.\n\n## How to use\n1. Connect the blockout to `video_1`, or any clip whose camera and timing you want kept.\n2. Connect one image per character, prop or location to `image_1`, `image_2` and so on.\n   One run takes up to 30 images, 10 videos and 10 audio clips, 30 seconds of reference\n   video in total.\n3. Rewrite the prompt sections: reference roles, action beats, camera, audio.\n4. Set duration to the blockout length, 4 to 30 seconds, and keep `task_type` on reference.\n5. Queue it. This is a Partner Node, so each run spends Comfy Credits.\n\n## Note\nKeep `auto_downscale` on to shrink reference videos that exceed the pixel budget of the\nselected resolution.\n"
+   ],
+   "widgets_values_named": {
+    "text": "# Seedance 2.5: Blockout to Video\n\n## Input Assets\n- [subway_blockout.mp4](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/subway_blockout.mp4)\n- [subway_pov_woman.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/subway_pov_woman.png)\n- [subway_interior.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/subway_interior.png)\n- [subway_passengers.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/subway_passengers.png)\n- [subway_eyeless_woman.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/subway_eyeless_woman.png)\n\n## What it does\nA grey-box 3D blockout drives the camera, blocking and timing. Reference images define\nwho and what is in the shot. Seedance 2.5 renders the finished 21-second clip with sound.\n\n## The technique\n- `video_1` is the authority for camera path, shot order and pacing. Say so in the prompt\n  and never restate the timing yourself.\n- Give every reference image a named role in the first lines of the prompt: wardrobe,\n  environment, character. Unnamed references get merged or ignored.\n- Rule out what would fight the blockout (extra shots, extra appearances) inside the\n  prompt instead of leaving it to chance.\n- Quote dialogue word for word, and ask for language and voice in a separate line.\n\n## How to use\n1. Connect the blockout to `video_1`, or any clip whose camera and timing you want kept.\n2. Connect one image per character, prop or location to `image_1`, `image_2` and so on.\n   One run takes up to 30 images, 10 videos and 10 audio clips, 30 seconds of reference\n   video in total.\n3. Rewrite the prompt sections: reference roles, action beats, camera, audio.\n4. Set duration to the blockout length, 4 to 30 seconds, and keep `task_type` on reference.\n5. Queue it. This is a Partner Node, so each run spends Comfy Credits.\n\n## Note\nKeep `auto_downscale` on to shrink reference videos that exceed the pixel budget of the\nselected resolution.\n"
+   },
+   "color": "#222",
+   "bgcolor": "#000"
+  },
+  {
+   "id": 26,
+   "type": "LoadImage",
+   "pos": [
+    690,
+    130
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      21
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "Load Image (subway_pov_woman.png)",
+   "widgets_values": [
+    "a0ee9598e2e83fd3aae9153f24a275a631e1cb5e9b257bd012067a4d6d14084c.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "a0ee9598e2e83fd3aae9153f24a275a631e1cb5e9b257bd012067a4d6d14084c.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 32,
+   "type": "LoadImage",
+   "pos": [
+    1080,
+    120
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      33
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "Load Image (subway_interior.png)",
+   "widgets_values": [
+    "subway_interior.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "subway_interior.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 37,
+   "type": "LoadImage",
+   "pos": [
+    690,
+    590
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 4,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      40
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "title": "Load Image (subway_passengers.png)",
+   "widgets_values": [
+    "subway_passengers.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "subway_passengers.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 36,
+   "type": "LoadImage",
+   "pos": [
+    1080,
+    590
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 4,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      41
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "Load Image (subway_eyeless_woman.png)",
+   "widgets_values": [
+    "subway_eyeless_woman.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "subway_eyeless_woman.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 25,
+   "type": "LoadVideo",
+   "pos": [
+    1570,
+    260
+   ],
+   "size": [
+    340,
+    470
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadVideo"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      39
+     ]
+    }
+   ],
+   "title": "Load Video (subway_blockout.mp4)",
+   "widgets_values": [
+    "44940f8571c74c1f342c55e5be4d58040a48b15cc412c6c64494907dff7838d7.mp4",
+    "image"
+   ],
+   "widgets_values_named": {
+    "file": "44940f8571c74c1f342c55e5be4d58040a48b15cc412c6c64494907dff7838d7.mp4",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 24,
+   "type": "ByteDance2ReferenceNodeV2",
+   "pos": [
+    2050,
+    130
+   ],
+   "size": [
+    400,
+    576
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ByteDance2ReferenceNodeV2"
+   },
+   "inputs": [
+    {
+     "name": "model.reference_images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "model.reference_images.image_1",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 21
+    },
+    {
+     "name": "model.reference_images.image_2",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 33
+    },
+    {
+     "name": "model.reference_images.image_3",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 40
+    },
+    {
+     "name": "model.reference_images.image_4",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 41
+    },
+    {
+     "name": "model.reference_images.image_5",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "name": "model.reference_videos",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "model.reference_videos.video_1",
+     "shape": 7,
+     "type": "VIDEO",
+     "link": 39
+    },
+    {
+     "name": "model.reference_videos.video_2",
+     "shape": 7,
+     "type": "VIDEO",
+     "link": null
+    },
+    {
+     "name": "model.reference_audios",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "model.reference_audios.audio_1",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": null
+    },
+    {
+     "name": "model.reference_assets",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "model.reference_assets.asset_1",
+     "shape": 7,
+     "type": "STRING",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      19
+     ]
+    },
+    {
+     "name": "draft_task_id",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    "Seedance 2.5",
+    "## Subject\n\nReference definitions. Use these labels exactly in the prompt:\n\n- `image_1`: a design sheet of the hero car, three studio views of one and the same car on a plain grey backdrop: a full side profile, a front three-quarter and a rear three-quarter. It is the only authority for the car, on every side: exact body shape and proportions, red-leaning orange metallic paint, the low sharp nose with its wide diamond-mesh grille, the two thin horizontal lamp lines at the leading edge of the nose and the winged emblem, the roof line, the door cut, the side intake behind the door, the dark five-spoke wheels with thick Y-split spokes and dark calipers, the boat-tail roof and rear glass, the thin horizontal two-line tail lamp, the rear lettering and the dark lower diffuser, all kept exactly. Take nothing else from it: not the grey studio, not its floor or lighting, not its layout of three pictures, and not the three poses. It is a turnaround of a 3D object, to be seen here from whatever angle `video_1` shows.\n- `image_2`: the place and the light only. A wet two-lane Alpine mountain road at dawn, a weathered rock face with pines on the uphill side, a galvanised steel guardrail on the valley side, a sea of cloud in the valley, snow-capped peaks beyond, low warm sun and a pale clear sky. The car that appears in it is the same car, but ignore how it is posed and framed there.\n- `video_1`: 4-second 3D grey-box blockout, a placeholder from the first frame to the last. Final authority for the shape of the road, the path, height and pan of the view, the angle from which the car is seen at every moment, car position and size in frame at every moment, the rate at which the car comes up and pulls ahead, its steering, the way its body rolls and rides over the road, the small movements of the view itself, shot order and duration. Everything visible in it is a stand-in: never copy the blocky placeholder body, the flat grey surfaces, the faceted low-poly rock, the flat cut-out mountain silhouettes or the plain blurred discs that stand in for the wheels.\n\nThe composition of every frame comes from `video_1` alone. No frame of this shot reproduces the composition, the pose or the background of `image_1` or `image_2`.\n\nA low two-seat mid-engine GT coupe overtakes us on a wet Alpine mountain road: it comes up from behind in the next lane, sweeps past close alongside and pulls away ahead.\n\n## Action\n\nFollow `video_1` beat for beat, through its final frame. Do not add, remove or retime shots, and do not let the motion settle or freeze before the end.\n\n1. We are travelling fast along the road through a long right-hand bend and looking back over our left side. The car is close behind us in the next lane, gaining: front three-quarter view, nose pointing screen right, lamp signature lit, body leaning gently to the outside of the bend, the guardrail and the valley behind it.\n2. It draws level. The view swings round with it and for a moment the car is alongside in side profile, close, travelling left to right. It does not stay there: it is visibly faster than we are and keeps sliding forward through the frame.\n3. It pulls ahead. The view keeps turning with it and now looks forward along the road at the car's rear three-quarter, tail lamps lit. The gap opens quickly and the car gets smaller in frame with every moment, exactly at the rate shown in `video_1`.\n4. On the last frame the car is clearly ahead of us, more than a car length of empty wet road between us and its tail, occupying less than half of the frame width as in `video_1`, and still pulling away.\n\nThe car is driven hard and it shows in every frame:\n- Wheels spin fast with strong rotation blur, but the wheel design stays intact and readable as the same dark five-spoke wheel from `image_1`: thick Y-split spokes blurred by rotation, never thinned into many fine spokes, melted, smeared into a plain disc or redrawn as a turbine.\n- The grille, the two thin lamp lines and the nose emblem stay exactly as in `image_1` while the front is in view: the lamps sit on the leading edge of the nose, not on the fender beside the wheel.\n- A driver is at the wheel for the whole shot: one person, seen only as a dark silhouette through the tinted glass, sitting on the left side of the cabin (the car is left-hand drive), head and shoulders visible, hands on the steering wheel, looking ahead. The other seat is empty. The cabin is never empty.\n- The body leans onto its outside tyres through the bend and rides the surface with the small quick movements shown in `video_1`.\n- A fine mist of spray trails low behind the car; as it goes by, the spray from its tyres drifts across the foreground between us and the car.\n- The world moves past at our speed for the whole shot: the guardrail posts flick past behind the car, the road surface streaks underneath, the lane markings run through the foreground. The background never stands still.\n\nThe path, the speeds and the size of the car in frame stay exactly as in `video_1`. Steady grip on its line, a clean pass in its own lane: no drift, no slide, no tyre smoke, no swerving toward us.\n\n## Framing\n\nThe view travels along the same road in the lane beside the car, at a constant speed, about one metre above the surface, exactly as in `video_1`. We are on the road, moving, from the first frame: the foreground is always wet asphalt and lane markings rushing by, never a verge, gravel or grass. It moves like a view carried on a vehicle driving the same road: it rides the surface with the small rises, dips and fine vibration shown in `video_1`, never gliding like a drone or a render. The frame pans with the car through the whole pass, from looking back at its front three-quarter, through its side, to looking ahead at its tail; the pan lags slightly behind the car as it goes by and then catches it again. The pan is one continuous turn of about a quarter circle, and the scenery turns with it. One continuous take, no cuts, no zoom.\n\nThe car is the only vehicle in the picture. Nothing of the vehicle that carries the view is ever visible: no bodywork, no mirror, no window frame, no bonnet. The road ahead of the car is empty.\n\n## Look\n\nPhotoreal live action, not a render. Dawn light as in `image_2`: long soft shadows, wet asphalt with glossy reflections, natural weathered rock, pines, hazy distant peaks above the cloud. There is one sun and it stays in one place in the world: low over the valley, ahead of us in the direction we are travelling. So it is out of frame while we look back at the start, and it comes into view only at the end, when the view has turned to look ahead. It never appears twice and never appears behind the car at the start. Real motion blur: strong horizontal blur on the guardrail and the road surface, rotation blur on the wheels, car body sharp enough that the grille mesh, the lamp lines and the emblems stay readable. No lens flare, no starbursts. No text, no captions, no graphics, no other vehicles, no people outside the car, no film equipment of any kind anywhere in the picture.\n",
+    "1080p",
+    "16:9",
+    4,
+    false,
+    "reference",
+    "mp4",
+    true,
+    false,
+    1407088843,
+    "randomize",
+    false
+   ],
+   "widgets_values_named": {
+    "model": "Seedance 2.5",
+    "model.prompt": "## Subject\n\nReference definitions. Use these labels exactly in the prompt:\n\n- `image_1`: a design sheet of the hero car, three studio views of one and the same car on a plain grey backdrop: a full side profile, a front three-quarter and a rear three-quarter. It is the only authority for the car, on every side: exact body shape and proportions, red-leaning orange metallic paint, the low sharp nose with its wide diamond-mesh grille, the two thin horizontal lamp lines at the leading edge of the nose and the winged emblem, the roof line, the door cut, the side intake behind the door, the dark five-spoke wheels with thick Y-split spokes and dark calipers, the boat-tail roof and rear glass, the thin horizontal two-line tail lamp, the rear lettering and the dark lower diffuser, all kept exactly. Take nothing else from it: not the grey studio, not its floor or lighting, not its layout of three pictures, and not the three poses. It is a turnaround of a 3D object, to be seen here from whatever angle `video_1` shows.\n- `image_2`: the place and the light only. A wet two-lane Alpine mountain road at dawn, a weathered rock face with pines on the uphill side, a galvanised steel guardrail on the valley side, a sea of cloud in the valley, snow-capped peaks beyond, low warm sun and a pale clear sky. The car that appears in it is the same car, but ignore how it is posed and framed there.\n- `video_1`: 4-second 3D grey-box blockout, a placeholder from the first frame to the last. Final authority for the shape of the road, the path, height and pan of the view, the angle from which the car is seen at every moment, car position and size in frame at every moment, the rate at which the car comes up and pulls ahead, its steering, the way its body rolls and rides over the road, the small movements of the view itself, shot order and duration. Everything visible in it is a stand-in: never copy the blocky placeholder body, the flat grey surfaces, the faceted low-poly rock, the flat cut-out mountain silhouettes or the plain blurred discs that stand in for the wheels.\n\nThe composition of every frame comes from `video_1` alone. No frame of this shot reproduces the composition, the pose or the background of `image_1` or `image_2`.\n\nA low two-seat mid-engine GT coupe overtakes us on a wet Alpine mountain road: it comes up from behind in the next lane, sweeps past close alongside and pulls away ahead.\n\n## Action\n\nFollow `video_1` beat for beat, through its final frame. Do not add, remove or retime shots, and do not let the motion settle or freeze before the end.\n\n1. We are travelling fast along the road through a long right-hand bend and looking back over our left side. The car is close behind us in the next lane, gaining: front three-quarter view, nose pointing screen right, lamp signature lit, body leaning gently to the outside of the bend, the guardrail and the valley behind it.\n2. It draws level. The view swings round with it and for a moment the car is alongside in side profile, close, travelling left to right. It does not stay there: it is visibly faster than we are and keeps sliding forward through the frame.\n3. It pulls ahead. The view keeps turning with it and now looks forward along the road at the car's rear three-quarter, tail lamps lit. The gap opens quickly and the car gets smaller in frame with every moment, exactly at the rate shown in `video_1`.\n4. On the last frame the car is clearly ahead of us, more than a car length of empty wet road between us and its tail, occupying less than half of the frame width as in `video_1`, and still pulling away.\n\nThe car is driven hard and it shows in every frame:\n- Wheels spin fast with strong rotation blur, but the wheel design stays intact and readable as the same dark five-spoke wheel from `image_1`: thick Y-split spokes blurred by rotation, never thinned into many fine spokes, melted, smeared into a plain disc or redrawn as a turbine.\n- The grille, the two thin lamp lines and the nose emblem stay exactly as in `image_1` while the front is in view: the lamps sit on the leading edge of the nose, not on the fender beside the wheel.\n- A driver is at the wheel for the whole shot: one person, seen only as a dark silhouette through the tinted glass, sitting on the left side of the cabin (the car is left-hand drive), head and shoulders visible, hands on the steering wheel, looking ahead. The other seat is empty. The cabin is never empty.\n- The body leans onto its outside tyres through the bend and rides the surface with the small quick movements shown in `video_1`.\n- A fine mist of spray trails low behind the car; as it goes by, the spray from its tyres drifts across the foreground between us and the car.\n- The world moves past at our speed for the whole shot: the guardrail posts flick past behind the car, the road surface streaks underneath, the lane markings run through the foreground. The background never stands still.\n\nThe path, the speeds and the size of the car in frame stay exactly as in `video_1`. Steady grip on its line, a clean pass in its own lane: no drift, no slide, no tyre smoke, no swerving toward us.\n\n## Framing\n\nThe view travels along the same road in the lane beside the car, at a constant speed, about one metre above the surface, exactly as in `video_1`. We are on the road, moving, from the first frame: the foreground is always wet asphalt and lane markings rushing by, never a verge, gravel or grass. It moves like a view carried on a vehicle driving the same road: it rides the surface with the small rises, dips and fine vibration shown in `video_1`, never gliding like a drone or a render. The frame pans with the car through the whole pass, from looking back at its front three-quarter, through its side, to looking ahead at its tail; the pan lags slightly behind the car as it goes by and then catches it again. The pan is one continuous turn of about a quarter circle, and the scenery turns with it. One continuous take, no cuts, no zoom.\n\nThe car is the only vehicle in the picture. Nothing of the vehicle that carries the view is ever visible: no bodywork, no mirror, no window frame, no bonnet. The road ahead of the car is empty.\n\n## Look\n\nPhotoreal live action, not a render. Dawn light as in `image_2`: long soft shadows, wet asphalt with glossy reflections, natural weathered rock, pines, hazy distant peaks above the cloud. There is one sun and it stays in one place in the world: low over the valley, ahead of us in the direction we are travelling. So it is out of frame while we look back at the start, and it comes into view only at the end, when the view has turned to look ahead. It never appears twice and never appears behind the car at the start. Real motion blur: strong horizontal blur on the guardrail and the road surface, rotation blur on the wheels, car body sharp enough that the grille mesh, the lamp lines and the emblems stay readable. No lens flare, no starbursts. No text, no captions, no graphics, no other vehicles, no people outside the car, no film equipment of any kind anywhere in the picture.\n",
+    "model.resolution": "1080p",
+    "model.ratio": "16:9",
+    "model.duration": 4,
+    "model.generate_audio": false,
+    "model.task_type": "reference",
+    "model.output_format": "mp4",
+    "model.auto_downscale": true,
+    "model.auto_upscale": false,
+    "seed": 1407088843,
+    "control_after_generate": "randomize",
+    "watermark": false
+   },
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 16,
+   "type": "SaveVideo",
+   "pos": [
+    2570,
+    130
+   ],
+   "size": [
+    600,
+    106
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "properties": {},
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 19
+    }
+   ],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    "video/Seedance2.5_blockout_B3-side-overtake",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "video/Seedance2.5_blockout_B3-side-overtake",
+    "format": "auto",
+    "format.codec": "auto",
+    "codec": "auto"
+   }
+  }
+ ],
+ "links": [
+  [
+   21,
+   26,
+   0,
+   24,
+   1,
+   "IMAGE"
+  ],
+  [
+   39,
+   25,
+   0,
+   24,
+   7,
+   "VIDEO"
+  ],
+  [
+   33,
+   32,
+   0,
+   24,
+   2,
+   "IMAGE"
+  ],
+  [
+   40,
+   37,
+   0,
+   24,
+   3,
+   "IMAGE"
+  ],
+  [
+   41,
+   36,
+   0,
+   24,
+   4,
+   "IMAGE"
+  ],
+  [
+   19,
+   24,
+   0,
+   16,
+   0,
+   "VIDEO"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "Reference Images",
+   "bounding": [
+    640,
+    0,
+    830,
+    1018
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "Reference Video",
+   "bounding": [
+    1500,
+    0,
+    450,
+    1018
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "Seedance 2.5",
+   "bounding": [
+    1980,
+    0,
+    510,
+    1018
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.6059638794969204,
+   "offset": [
+    406.8542292540617,
+    401.5033106479963
+   ]
+  },
+  "frontendVersion": "1.62.2",
+  "VHS_KeepIntermediate": true,
+  "VHS_MetadataImage": true,
+  "VHS_latentpreview": false,
+  "VHS_latentpreviewrate": 0
+ },
+ "version": 0.4
+}

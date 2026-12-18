@@ -1,0 +1,527 @@
+{
+ "id": "691b0f14-64df-4a9f-b3f5-411c37b942d7",
+ "revision": 0,
+ "last_node_id": 99,
+ "last_link_id": 41,
+ "nodes": [
+  {
+   "id": 99,
+   "type": "MarkdownNote",
+   "pos": [
+    0,
+    20
+   ],
+   "size": [
+    560,
+    660
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {},
+   "inputs": [],
+   "outputs": [],
+   "title": "How to use this template",
+   "widgets_values": [
+    "# K-Fashion KF-OP-H1 오프닝 실루엣\n\nSeedance 2.5 Blockout to Video (automotive B3 워크플로 기반).\n\n실행 전 확인:\n- 각 Load Image 노드에서 제목에 적힌 파일을 직접 선택 (Comfy Cloud에 업로드)\n- Load Video = `KF-OP-H1-B-Silhouettes.mp4`\n- 720p, 16:9, 5초, 오디오 off. 저렴한 시안은 모델을 Seedance 2.5 Draft / 480p로 바꿔 실행\n- image_1(세트)은 장소·빛 참조용이라 9:16 세트 이미지를 그대로 쓴다\n- image_2~4는 각 룩의 측면 전신(outfit_02.png)을 이름만 바꾼 사본. 앞에서부터 룩 2, 룩 1, 룩 3"
+   ],
+   "widgets_values_named": {
+    "text": "# K-Fashion KF-OP-H1 오프닝 실루엣\n\nSeedance 2.5 Blockout to Video (automotive B3 워크플로 기반).\n\n실행 전 확인:\n- 각 Load Image 노드에서 제목에 적힌 파일을 직접 선택 (Comfy Cloud에 업로드)\n- Load Video = `KF-OP-H1-B-Silhouettes.mp4`\n- 720p, 16:9, 5초, 오디오 off. 저렴한 시안은 모델을 Seedance 2.5 Draft / 480p로 바꿔 실행\n- image_1(세트)은 장소·빛 참조용이라 9:16 세트 이미지를 그대로 쓴다\n- image_2~4는 각 룩의 측면 전신(outfit_02.png)을 이름만 바꾼 사본. 앞에서부터 룩 2, 룩 1, 룩 3"
+   },
+   "color": "#222",
+   "bgcolor": "#000"
+  },
+  {
+   "id": 26,
+   "type": "LoadImage",
+   "pos": [
+    690,
+    130
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      21
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "image_1 — SET-B 세트 (studio_result/SET-B/SET-B_B-01.png)",
+   "widgets_values": [
+    "SET-B_B-01.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "SET-B_B-01.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 32,
+   "type": "LoadImage",
+   "pos": [
+    1080,
+    120
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      33
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "image_2 — 선두 모델: 룩 2 측면 (look-02/outfit_02.png 사본)",
+   "widgets_values": [
+    "KF-ref-look02-side.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "KF-ref-look02-side.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 37,
+   "type": "LoadImage",
+   "pos": [
+    690,
+    590
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      40
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "title": "image_3 — 가운데 모델: 룩 1 측면 (look-01/outfit_02.png 사본)",
+   "widgets_values": [
+    "KF-ref-look01-side.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "KF-ref-look01-side.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 36,
+   "type": "LoadImage",
+   "pos": [
+    1080,
+    590
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      41
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "image_4 — 마지막 모델: 룩 3 측면 (look-03/outfit_02.png 사본)",
+   "widgets_values": [
+    "KF-ref-look03-side.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "KF-ref-look03-side.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 25,
+   "type": "LoadVideo",
+   "pos": [
+    1570,
+    260
+   ],
+   "size": [
+    340,
+    470
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadVideo"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      39
+     ]
+    }
+   ],
+   "title": "video_1 — blockout KF-OP-H1-B-Silhouettes.mp4",
+   "widgets_values": [
+    "KF-OP-H1-B-Silhouettes.mp4",
+    "image"
+   ],
+   "widgets_values_named": {
+    "file": "KF-OP-H1-B-Silhouettes.mp4",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 24,
+   "type": "ByteDance2ReferenceNodeV2",
+   "pos": [
+    2050,
+    130
+   ],
+   "size": [
+    400,
+    576
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ByteDance2ReferenceNodeV2"
+   },
+   "inputs": [
+    {
+     "name": "model.reference_images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "model.reference_images.image_1",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 21
+    },
+    {
+     "name": "model.reference_images.image_2",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 33
+    },
+    {
+     "name": "model.reference_images.image_3",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 40
+    },
+    {
+     "name": "model.reference_images.image_4",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 41
+    },
+    {
+     "name": "model.reference_images.image_5",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "name": "model.reference_videos",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "model.reference_videos.video_1",
+     "shape": 7,
+     "type": "VIDEO",
+     "link": 39
+    },
+    {
+     "name": "model.reference_videos.video_2",
+     "shape": 7,
+     "type": "VIDEO",
+     "link": null
+    },
+    {
+     "name": "model.reference_audios",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "model.reference_audios.audio_1",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": null
+    },
+    {
+     "name": "model.reference_assets",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "model.reference_assets.asset_1",
+     "shape": 7,
+     "type": "STRING",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      19
+     ]
+    },
+    {
+     "name": "draft_task_id",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    "Seedance 2.5",
+    "## Subject\n\nReference definitions. Use these labels exactly in the prompt:\n\n- `image_1`: the place and the light only. A small Korean timber pavilion with a dark tiled roof and gently rising eaves stands on a thin dark deck over perfectly still water at blue hour. A glowing white screen hangs inside the pavilion, and two large glowing ring lanterns stand on the deck, one on each side. Low misty hills on the horizon, a deep blue sky fading to a pale violet band. The pavilion, the rings and the sky are mirrored in the water. Ignore how it is framed.\n- `image_2`: a full-length side-view studio photograph on a plain grey backdrop. It is the only authority for the leading walker, the one furthest to the right: very short cropped dark hair, a long deep-red quilted coat reaching the calf with a white collar band and black lining, worn open over a black top and wide black trousers, black heeled boots.\n- `image_3`: a full-length side-view studio photograph on a plain backdrop. It is the only authority for the middle walker: black hair in a low chignon with a red ribbon hanging behind, an ivory cropped jacket with wide straight sleeves and a black ribbon bow, a long narrow black satin skirt with an asymmetric hem, black heeled ankle boots.\n- `image_4`: a full-length side-view studio photograph on a plain grey backdrop. It is the only authority for the last walker, the one furthest to the left: wavy chin-length blonde hair, an ivory hip-length jacket that flares out in pleats below the waist, with a long blue-grey ribbon tie, ivory slim straight trousers, ivory heeled ankle boots.\n- `video_1`: a 5-second 3D grey-box blockout, a placeholder from the first frame to the last. Final authority for the wide composition, the size and position of the pavilion, the rings and the deck in frame, the number of walkers, each walker's path, direction, spacing, size in frame and the timing of every step, the very slow approach of the view, and the duration. Everything visible in it is a stand-in: never copy the faceless grey mannequins, the flat grey sky, or the plain boxes and hoops that stand in for the pavilion, the deck, the hills and the lanterns.\n\nFrom `image_2`, `image_3` and `image_4` take only each woman's outfit, hair and build: not the backdrop, not the floor, not the studio light, not the pose, not the direction she faces, not the framing. In the film all three walk towards the right, so each is seen from her other side; build that side as the true other side of the same garment, never as a mirror image. One reference, one walker: never blend two outfits, never repeat an outfit, never add a fourth person.\n\nThe composition of every frame comes from `video_1` alone. No frame reproduces the composition of any image.\n\nA wide, quiet establishing view at blue hour: three women in modern hanbok-inspired outfits walk in a loose line along the deck, small in the frame, passing in front of the lit pavilion and the glowing rings.\n\n## Action\n\nFollow `video_1` beat for beat, through its final frame. One continuous slow-motion take. Do not add or remove walkers, do not retime steps, and do not let the motion settle or freeze before the end.\n\n1. Three women are already walking from left to right along the deck, far from us, each about one twelfth of the frame height. They are spaced well apart, exactly as in `video_1`, and their steps are not in unison. From right to left: the woman of `image_2` leads, the woman of `image_3` is in the middle, the woman of `image_4` is last.\n2. They keep the same even, unhurried runway walk for the whole shot: upright, head level, looking straight ahead along the deck, arms swinging a little. They never turn towards us, never overtake one another and never stop.\n3. One after another they pass in front of the glowing rings and the lit pavilion. By the last frame all three have moved several steps to the right and are still walking.\n\nAt this distance each woman is read by her outline and her colours, not by detail: the long red coat with its hem swinging open at each stride; the ivory jacket above the long black skirt, the red ribbon trailing behind the chignon; the all-ivory figure with the flared pleated jacket and the blue-grey ribbon. Where a walker crosses the glow of a ring or the pavilion screen she turns for a moment into a clean dark silhouette, then her colours return. Faces are too small to read. Each walker has a soft, unbroken mirror image in the water that moves with her.\n\n## Framing\n\nWidescreen 16:9. A distant, level, symmetrical view from across the water, the pavilion in the centre, one ring on each side, the deck as a thin horizontal line a little below the middle of the frame, sky above and the mirrored scene below, exactly as in `video_1`. The view creeps forward almost imperceptibly and is otherwise steady, with only the faint living drift shown in `video_1`. No cuts, no zoom, no pan.\n\n## Look\n\nPhotoreal live-action fashion film, shot in slow motion, not a render. Blue hour as in `image_1`: deep blue sky and water, a pale violet band at the horizon, warm white glow from the pavilion screen and the two rings, long clean reflections on water that is mirror-still with only the faintest ripple. The walkers are lit softly by the dusk sky and the lanterns, so the red and the ivory stay readable but muted, never studio-bright. Thin mist over the far water. Everything is sharp from the deck to the hills. No text, no captions, no logos, no graphics, no other people, no boats, no birds, no film equipment of any kind anywhere in the picture.\n",
+    "720p",
+    "16:9",
+    5,
+    false,
+    "reference",
+    "mp4",
+    true,
+    false,
+    1407088843,
+    "randomize",
+    false
+   ],
+   "widgets_values_named": {
+    "model": "Seedance 2.5",
+    "model.prompt": "## Subject\n\nReference definitions. Use these labels exactly in the prompt:\n\n- `image_1`: the place and the light only. A small Korean timber pavilion with a dark tiled roof and gently rising eaves stands on a thin dark deck over perfectly still water at blue hour. A glowing white screen hangs inside the pavilion, and two large glowing ring lanterns stand on the deck, one on each side. Low misty hills on the horizon, a deep blue sky fading to a pale violet band. The pavilion, the rings and the sky are mirrored in the water. Ignore how it is framed.\n- `image_2`: a full-length side-view studio photograph on a plain grey backdrop. It is the only authority for the leading walker, the one furthest to the right: very short cropped dark hair, a long deep-red quilted coat reaching the calf with a white collar band and black lining, worn open over a black top and wide black trousers, black heeled boots.\n- `image_3`: a full-length side-view studio photograph on a plain backdrop. It is the only authority for the middle walker: black hair in a low chignon with a red ribbon hanging behind, an ivory cropped jacket with wide straight sleeves and a black ribbon bow, a long narrow black satin skirt with an asymmetric hem, black heeled ankle boots.\n- `image_4`: a full-length side-view studio photograph on a plain grey backdrop. It is the only authority for the last walker, the one furthest to the left: wavy chin-length blonde hair, an ivory hip-length jacket that flares out in pleats below the waist, with a long blue-grey ribbon tie, ivory slim straight trousers, ivory heeled ankle boots.\n- `video_1`: a 5-second 3D grey-box blockout, a placeholder from the first frame to the last. Final authority for the wide composition, the size and position of the pavilion, the rings and the deck in frame, the number of walkers, each walker's path, direction, spacing, size in frame and the timing of every step, the very slow approach of the view, and the duration. Everything visible in it is a stand-in: never copy the faceless grey mannequins, the flat grey sky, or the plain boxes and hoops that stand in for the pavilion, the deck, the hills and the lanterns.\n\nFrom `image_2`, `image_3` and `image_4` take only each woman's outfit, hair and build: not the backdrop, not the floor, not the studio light, not the pose, not the direction she faces, not the framing. In the film all three walk towards the right, so each is seen from her other side; build that side as the true other side of the same garment, never as a mirror image. One reference, one walker: never blend two outfits, never repeat an outfit, never add a fourth person.\n\nThe composition of every frame comes from `video_1` alone. No frame reproduces the composition of any image.\n\nA wide, quiet establishing view at blue hour: three women in modern hanbok-inspired outfits walk in a loose line along the deck, small in the frame, passing in front of the lit pavilion and the glowing rings.\n\n## Action\n\nFollow `video_1` beat for beat, through its final frame. One continuous slow-motion take. Do not add or remove walkers, do not retime steps, and do not let the motion settle or freeze before the end.\n\n1. Three women are already walking from left to right along the deck, far from us, each about one twelfth of the frame height. They are spaced well apart, exactly as in `video_1`, and their steps are not in unison. From right to left: the woman of `image_2` leads, the woman of `image_3` is in the middle, the woman of `image_4` is last.\n2. They keep the same even, unhurried runway walk for the whole shot: upright, head level, looking straight ahead along the deck, arms swinging a little. They never turn towards us, never overtake one another and never stop.\n3. One after another they pass in front of the glowing rings and the lit pavilion. By the last frame all three have moved several steps to the right and are still walking.\n\nAt this distance each woman is read by her outline and her colours, not by detail: the long red coat with its hem swinging open at each stride; the ivory jacket above the long black skirt, the red ribbon trailing behind the chignon; the all-ivory figure with the flared pleated jacket and the blue-grey ribbon. Where a walker crosses the glow of a ring or the pavilion screen she turns for a moment into a clean dark silhouette, then her colours return. Faces are too small to read. Each walker has a soft, unbroken mirror image in the water that moves with her.\n\n## Framing\n\nWidescreen 16:9. A distant, level, symmetrical view from across the water, the pavilion in the centre, one ring on each side, the deck as a thin horizontal line a little below the middle of the frame, sky above and the mirrored scene below, exactly as in `video_1`. The view creeps forward almost imperceptibly and is otherwise steady, with only the faint living drift shown in `video_1`. No cuts, no zoom, no pan.\n\n## Look\n\nPhotoreal live-action fashion film, shot in slow motion, not a render. Blue hour as in `image_1`: deep blue sky and water, a pale violet band at the horizon, warm white glow from the pavilion screen and the two rings, long clean reflections on water that is mirror-still with only the faintest ripple. The walkers are lit softly by the dusk sky and the lanterns, so the red and the ivory stay readable but muted, never studio-bright. Thin mist over the far water. Everything is sharp from the deck to the hills. No text, no captions, no logos, no graphics, no other people, no boats, no birds, no film equipment of any kind anywhere in the picture.\n",
+    "model.resolution": "720p",
+    "model.ratio": "16:9",
+    "model.duration": 5,
+    "model.generate_audio": false,
+    "model.task_type": "reference",
+    "model.output_format": "mp4",
+    "model.auto_downscale": true,
+    "model.auto_upscale": false,
+    "seed": 1407088843,
+    "control_after_generate": "randomize",
+    "watermark": false
+   },
+   "color": "#432",
+   "bgcolor": "#653",
+   "title": "Seedance 2.5 Reference (Blockout to Video) — Seedance2.5_blockout_KF-OP-H1-silhouettes"
+  },
+  {
+   "id": 16,
+   "type": "SaveVideo",
+   "pos": [
+    2570,
+    130
+   ],
+   "size": [
+    600,
+    106
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "properties": {},
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 19
+    }
+   ],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    "video/Seedance2.5_blockout_KF-OP-H1-silhouettes",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "video/Seedance2.5_blockout_KF-OP-H1-silhouettes",
+    "format": "auto",
+    "format.codec": "auto",
+    "codec": "auto"
+   }
+  }
+ ],
+ "links": [
+  [
+   21,
+   26,
+   0,
+   24,
+   1,
+   "IMAGE"
+  ],
+  [
+   39,
+   25,
+   0,
+   24,
+   7,
+   "VIDEO"
+  ],
+  [
+   33,
+   32,
+   0,
+   24,
+   2,
+   "IMAGE"
+  ],
+  [
+   40,
+   37,
+   0,
+   24,
+   3,
+   "IMAGE"
+  ],
+  [
+   41,
+   36,
+   0,
+   24,
+   4,
+   "IMAGE"
+  ],
+  [
+   19,
+   24,
+   0,
+   16,
+   0,
+   "VIDEO"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "Reference Images",
+   "bounding": [
+    640,
+    0,
+    830,
+    1018
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "Reference Video",
+   "bounding": [
+    1500,
+    0,
+    450,
+    1018
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "Seedance 2.5",
+   "bounding": [
+    1980,
+    0,
+    510,
+    1018
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.6059638794969204,
+   "offset": [
+    406.8542292540617,
+    401.5033106479963
+   ]
+  },
+  "frontendVersion": "1.62.2",
+  "VHS_KeepIntermediate": true,
+  "VHS_MetadataImage": true,
+  "VHS_latentpreview": false,
+  "VHS_latentpreviewrate": 0
+ },
+ "version": 0.4
+}
